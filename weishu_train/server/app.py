@@ -16,7 +16,7 @@ from weishu_train.policies.base import BasePolicy
 from weishu_train.policies.linear_policy import LinearPolicy
 from weishu_train.policies.neural_policy import NeuralPolicy
 from weishu_train.policies.rule_baseline import RuleBaselinePolicy
-from weishu_train.protocol import DeployState, OpeningBans, PrepState
+from weishu_train.protocol import DeployState, OpeningBans, PrepState, RoundStrategyPickState
 from weishu_train.storage.dataset import EpisodeBuffer, EpisodeDataset
 
 
@@ -143,6 +143,14 @@ class PolicyServerState:
         out = resp.to_dict()
         out["episode_id"] = state.episode_id
         return out
+
+    def handle_act_round_strategy(self, state: RoundStrategyPickState) -> dict[str, Any]:
+        with self._lock:
+            policy = self.policy
+        slot = policy.select_round_strategy(state)
+        if slot is not None and state.selectable_candidate(slot) is None:
+            raise ValueError("Policy selected an unavailable round strategy slot")
+        return {"ok": True, "episode_id": state.episode_id, "round": state.round, "slot": slot}
 
     def handle_record_transition(self, payload: dict[str, Any]) -> dict[str, Any]:
         """Shadow record mode: MAA runs its native rule and sends (state, chosen_action) for BC logging."""
@@ -301,6 +309,13 @@ def create_policy_server(cfg: AppConfig) -> tuple[ThreadingHTTPServer, PolicySer
                     resp = state.handle_act_prep(payload)
                 elif path == "/act/deploy":
                     resp = state.handle_act_deploy(payload)
+                elif path == "/act/round_strategy":
+                    try:
+                        pick = RoundStrategyPickState.from_dict(payload)
+                    except ValueError as exc:
+                        self._send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": str(exc)})
+                        return
+                    resp = state.handle_act_round_strategy(pick)
                 elif path == "/record/transition":
                     resp = state.handle_record_transition(payload)
                 elif path == "/feedback/round":

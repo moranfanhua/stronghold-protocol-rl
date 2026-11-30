@@ -421,6 +421,73 @@ class StrategyPickState:
 
 
 @dataclass
+class RoundStrategyCandidate:
+    """A strategy offered by the round-start selection screen."""
+
+    slot: int
+    name: str
+    selectable: bool = True
+
+    @classmethod
+    def from_dict(cls, d: dict[str, Any]) -> "RoundStrategyCandidate":
+        if not isinstance(d, dict):
+            raise ValueError("Each round strategy candidate must be an object")
+        slot = d.get("slot")
+        name = d.get("name")
+        selectable = d.get("selectable", True)
+        if type(slot) is not int or slot < 0:
+            raise ValueError("Round strategy candidate slot must be a non-negative integer")
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError("Round strategy candidate name must be a non-empty string")
+        if not isinstance(selectable, bool):
+            raise ValueError("Round strategy candidate selectable must be a boolean")
+        return cls(slot=slot, name=name.strip(), selectable=selectable)
+
+
+@dataclass
+class RoundStrategyPickState:
+    """A round-start choice offered by the strategy selected at match opening."""
+
+    strategy: str
+    round: int
+    candidates: list[RoundStrategyCandidate]
+    worker_id: str = "maa-0"
+    episode_id: str = ""
+
+    @classmethod
+    def from_dict(cls, d: dict[str, Any]) -> "RoundStrategyPickState":
+        if not isinstance(d, dict):
+            raise ValueError("Round strategy request must be an object")
+        strategy = d.get("strategy")
+        round_num = d.get("round")
+        candidates_raw = d.get("candidates")
+        if not isinstance(strategy, str) or not strategy.strip():
+            raise ValueError("Opening strategy must be a non-empty string")
+        if type(round_num) is not int or round_num < 1:
+            raise ValueError("Round must be a positive integer")
+        if not isinstance(candidates_raw, list):
+            raise ValueError("Round strategy candidates must be an array")
+        candidates = [RoundStrategyCandidate.from_dict(candidate) for candidate in candidates_raw]
+        if len({candidate.slot for candidate in candidates}) != len(candidates):
+            raise ValueError("Round strategy candidate slots must be unique")
+        return cls(
+            strategy=strategy.strip(),
+            round=round_num,
+            candidates=candidates,
+            worker_id=str(d.get("worker_id", "maa-0")),
+            episode_id=str(d.get("episode_id", "")),
+        )
+
+    def selectable_candidate(self, slot: object) -> RoundStrategyCandidate | None:
+        if type(slot) is not int:
+            return None
+        return next((c for c in self.candidates if c.slot == slot and c.selectable), None)
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass
 class DeployActionResponse:
     tile_key: str | None
     score: float = 0.0

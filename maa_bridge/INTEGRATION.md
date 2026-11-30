@@ -205,3 +205,42 @@ if (m_policy.enabled() && !m_episode_id.empty() && board.round_done >= 1 && roun
       m_episode_id.clear();
   }
   ```
+
+## 5. 「追随者们」回合选策略接口
+
+MAA 在回合开始识别到策略候选弹窗后，可以在点击前调用 `POST /act/round_strategy`。`strategy` 填开局选择的策略，`round` 填当前回合，`candidates` 按界面顺序传入，`slot` 使用本次弹窗内唯一的非负整数。不可选的候选标记 `selectable: false`，省略时默认可选。
+
+```json
+{
+  "worker_id": "maa-0",
+  "episode_id": "ep-example",
+  "strategy": "追随者们",
+  "round": 4,
+  "candidates": [
+    {"slot": 0, "name": "候选策略 A", "selectable": false},
+    {"slot": 1, "name": "候选策略 B"}
+  ]
+}
+```
+
+当前默认策略返回列表中第一个可选槽位，示例响应为 `{"ok": true, "episode_id": "ep-example", "round": 4, "slot": 1}`。`slot` 为 `null` 或请求失败时，由 MAA 原生逻辑处理。收到有效槽位后，MAA 仍需确认弹窗和槽位有效，再用本地坐标点击。
+
+此接口只返回本次选择建议。`episode_id` 用于关联当前对局，调用接口不会创建对局或写入轨迹。后续可在策略后端覆盖 `BasePolicy.select_round_strategy`。
+
+### 离线标注 JSON
+
+手工样本在对应的 `rounds[]` 对象内加入可选的 `round_strategy_pick`。顶层 `strategy` 填开局选择的「追随者们」，候选按实机画面顺序填写，`chosen_slot` 填实选候选的槽位。以下名称仅用于说明格式。
+
+```json
+{
+  "round_strategy_pick": {
+    "candidates": [
+      {"slot": 0, "name": "候选策略 A"},
+      {"slot": 1, "name": "候选策略 B"}
+    ],
+    "chosen_slot": 1
+  }
+}
+```
+
+候选或结果无法从回放确认时，省略该回合的 `round_strategy_pick`。导入器校验实选槽位是否存在且可选，并将已标注的回合写入轨迹的 `round_strategy_pick_transitions`。

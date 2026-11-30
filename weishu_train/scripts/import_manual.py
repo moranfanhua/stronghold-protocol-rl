@@ -2,6 +2,7 @@
 
 Features:
   - Preserves opening_bans (banned_opers, banned_pacts, regulation_bans) with UI slot & pos/roi
+  - Preserves observed round-start strategy candidates and the chosen slot
   - Automatically tracks gold, board_occ, purchases, promotions (3 copies -> elite), legal_actions
   - Validates operator names against MAA battle_data.json and catches economy / slot errors early
 """
@@ -29,6 +30,7 @@ from weishu_train.protocol import (
     OpeningBans,
     PrepState,
     PurchaseEntry,
+    RoundStrategyPickState,
     ShopCard,
     StrategyCandidate,
     StrategyPickState,
@@ -60,6 +62,41 @@ def _parse_shop_entry(raw: Any, slot_idx: int) -> ShopCard:
         d.setdefault("x", 260 + slot_idx * 160)
         return ShopCard.from_dict(d, slot_idx)
     raise ValueError(f"Invalid shop card entry at slot {slot_idx}: {raw!r}")
+
+
+def _parse_round_strategy_pick(
+    raw: Any,
+    *,
+    strategy: str,
+    round_num: int,
+    worker_id: str,
+    episode_id: str,
+) -> dict[str, Any]:
+    try:
+        if not isinstance(raw, dict):
+            raise ValueError("expected an object")
+        state = RoundStrategyPickState.from_dict(
+            {
+                "strategy": strategy,
+                "round": round_num,
+                "worker_id": worker_id,
+                "episode_id": episode_id,
+                "candidates": raw.get("candidates"),
+            }
+        )
+        chosen = state.selectable_candidate(raw.get("chosen_slot"))
+        if chosen is None:
+            raise ValueError("chosen_slot must identify a selectable candidate")
+    except ValueError as exc:
+        raise ValueError(f"Round {round_num} round_strategy_pick: {exc}") from exc
+
+    return {
+        "ts": time.time(),
+        "round": round_num,
+        "state": state.to_dict(),
+        "chosen_slot": chosen.slot,
+        "chosen_strategy": chosen.name,
+    }
 
 
 def compile_manual_episode(
@@ -194,6 +231,7 @@ def compile_manual_episode(
     prep_transitions: list[dict[str, Any]] = []
     deploy_transitions: list[dict[str, Any]] = []
     equip_transitions: list[dict[str, Any]] = []
+    round_strategy_pick_transitions: list[dict[str, Any]] = []
     strategy_skill_transitions: list[dict[str, Any]] = []
     board_snapshots: list[dict[str, Any]] = []
     round_feedbacks: list[dict[str, Any]] = []
@@ -202,6 +240,7 @@ def compile_manual_episode(
     if not rounds_raw:
         raise ValueError("Manual episode JSON must contain a non-empty 'rounds' array")
 
+    ep_id = str(raw.get("episode_id") or EpisodeDataset.new_episode_id(worker_id))
     final_round = 1
     current_hp = max_hp
     maxed = False
@@ -213,6 +252,16 @@ def compile_manual_episode(
     for r_idx, r_data in enumerate(rounds_raw):
         round_num = int(r_data.get("round", r_idx + 1))
         final_round = round_num
+        if "round_strategy_pick" in r_data:
+            round_strategy_pick_transitions.append(
+                _parse_round_strategy_pick(
+                    r_data["round_strategy_pick"],
+                    strategy=strategy,
+                    round_num=round_num,
+                    worker_id=worker_id,
+                    episode_id=ep_id,
+                )
+            )
         gold = int(r_data.get("gold", 0))
         if "hp" in r_data:
             current_hp = int(r_data["hp"])
@@ -562,8 +611,7 @@ def compile_manual_episode(
             }
         )
 
-    ep_id = str(raw.get("episode_id") or EpisodeDataset.new_episode_id(worker_id))
-    return {
+    episode = {
         "episode_id": ep_id,
         "worker_id": worker_id,
         "strategy": strategy,
@@ -584,6 +632,9 @@ def compile_manual_episode(
         "round_feedbacks": round_feedbacks,
         "meta": {"source": source, "manual": True, "strategy_info": strategy_info},
     }
+    if round_strategy_pick_transitions:
+        episode["round_strategy_pick_transitions"] = round_strategy_pick_transitions
+    return episode
 
 
 def main() -> None:

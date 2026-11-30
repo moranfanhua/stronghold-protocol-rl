@@ -9,6 +9,7 @@ from weishu_train.protocol import (
     DeployState,
     PrepActionResponse,
     PrepState,
+    RoundStrategyPickState,
 )
 
 
@@ -33,3 +34,7 @@ class BasePolicy(ABC):
     @abstractmethod
     def select_deploy(self, state: DeployState) -> DeployActionResponse:
         ...
+
+    def select_round_strategy(self, state: RoundStrategyPickState) -> int | None:
+        """Return a selectable slot, defaulting to the first one offered by the client."""
+        return next((candidate.slot for candidate in state.candidates if candidate.selectable), None)
