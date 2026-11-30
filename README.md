@@ -31,7 +31,7 @@ stronghold-protocol-rl/
 ├── AGENTS.md                           # 面向 AI 编程/标注 Agent 的协作与规范说明
 ├── config.default.json                 # MAA 路径、服务端端口、奖励塑形参数
 ├── data/
-│   └── manual/                         # 已严格校验的真实对局 JSON 种子数据集（P001-P005, P007）
+│   └── manual/                         # 已严格校验的真实对局 JSON（统一命名 pNNN_<strategy>_<pact>.json）
 ├── maa_bridge/
 │   ├── StrongholdPolicyClient.hpp      # 零新增依赖的 C++ 本地 HTTP 客户端（对接 MaaCore）
 │   └── INTEGRATION.md                  # 对齐 MAA dev-v2 的接入说明
@@ -52,19 +52,6 @@ stronghold-protocol-rl/
     ├── train/                          # sample_builder / train_bc / train_iql / train_deploy
     └── scripts/                        # auto_extract_video / batch_extract_videos / import_manual / run_server / inspect_dataset
 ```
-
----
-
-## 内置种子数据（`data/manual/`）
-
-当前仓库附带 **6 局** 已通过 `--strict-names` 校验的终极模拟通关实录（覆盖卡西米尔 / 乌萨斯 / 阿戈尔 / 莱塔尼亚 4 套核心盟约与 3 个主动策略，共 `709` 步整备、`42` 步部署、`6` 局 Ban-Aware 选策略、`22` 次主动策略技触发、`56` 组 2D 阵型快照）：
-
-- [`p1_mlynar_kazimierz.json`](data/manual/p1_mlynar_kazimierz.json) — 玛恩纳 · 卡西米尔（15 回合）
-- [`p2_zima_ursus.json`](data/manual/p2_zima_ursus.json) — 怒潮凛冬 · 乌萨斯（14 回合，主动技【无惧风雪】×6）
-- [`p003_emperor_aegir.json`](data/manual/p003_emperor_aegir.json) — 大帝 · 阿戈尔（15 回合）
-- [`p004_mob_leithanien.json`](data/manual/p004_mob_leithanien.json) — 大嘴莫布 · 莱塔尼亚（15 回合，主动技【全场聚焦】×10）
-- [`p005_damazti_ursus.json`](data/manual/p005_damazti_ursus.json) — “变形者集群” · 乌萨斯（14 回合）
-- [`p007_flametail_kazimierz.json`](data/manual/p007_flametail_kazimierz.json) — 焰尾 · 卡西米尔（14 回合，主动技【骑士团长】×6）
 
 ---
 
@@ -101,7 +88,7 @@ python -m weishu_train.scripts.batch_extract_videos --video-dir "<你的录像�
 1. **自动抽帧（`auto_extract_video.py` / `batch_extract_videos.py`）**
    - **Pass 1（0.2 fps 粗扫）**：自动定位并输出 `opening_info.jpg`（`1/3 确认本局信息` + 灰标 Ban 槽位坐标）、`strategy_select.jpg`（`2/3 选择策略` 4 宫格）、`squad_select.jpg`（`3/3 确定自选编队` 2 宫格）、`ending_settlement.jpg`（末尾 6 宫格结算）以及每个「休息一下」整备窗口起止时间（自动跳过战斗）。
    - **Pass 2（2.0 fps 整备精扫）**：按回合输出 `grids/r01..rXX_grid_*.jpg`（商店稳态拼图）、`grids/rXX_drags_grid_*.jpg`（装备/布阵拖拽高亮）和 `prebattle/rXX_board_*.jpg`（无遮挡战前阵型），并汇总至 `manifest.json`。
-2. **视觉标注为紧凑 JSON（参考 [`templates/manual_episode.example.json`](templates/manual_episode.example.json) 与 [`data/manual/p2_zima_ursus.json`](data/manual/p2_zima_ursus.json)）**
+2. **视觉标注为紧凑 JSON（参考 [`templates/manual_episode.example.json`](templates/manual_episode.example.json) 与 [`data/manual/p002_zima_ursus.json`](data/manual/p002_zima_ursus.json)，统一命名 `pNNN_<strategy>_<pact>.json`）**
    - 依据 `manifest.json` + 关键帧拼图逐回合记录开局 Ban 位、选策略、商店每次刷新与买卖、主动策略技释放、装备目标及 2D 战前阵型。
 3. **严格校验与编译入库（`import_manual.py`）**
    ```powershell

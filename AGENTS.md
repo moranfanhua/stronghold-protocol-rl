@@ -33,7 +33,7 @@ When generating manual episode JSONs (`data/manual/p0XX_<slug>.json`) from video
 ### 3.1 Generation Pipeline (Never Skip Steps)
 1. **Extract keyframes** via `auto_extract_video.py` / `batch_extract_videos.py` into `work/batch/p0XX_.../`:
    - Outputs `manifest.json`, `opening_info.jpg` (`1/3`), `strategy_select.jpg` (`2/3` 4-tile sheet), `squad_select.jpg` (`3/3` 2-tile sheet), `ending_settlement.jpg` (last-45s 6-tile sheet), `grids/r*_grid_*.jpg` (settled shop states), `grids/r*_drags_grid_*.jpg` (drag/equip highlights), and `prebattle/r*_board_*.jpg`.
-2. **Annotate visually** following `templates/manual_episode.example.json` and `data/manual/p2_zima_ursus.json`.
+2. **Annotate visually** following `templates/manual_episode.example.json` and `data/manual/p002_zima_ursus.json` (use unified naming `pNNN_<strategy>_<pact>.json`, e.g. `p001_mlynar_kazimierz.json`).
 3. **Validate strictly before finishing**:
    - Subagents MUST run `--dry-run` only (NEVER write `data/index.sqlite` concurrently on Windows):
      ```powershell

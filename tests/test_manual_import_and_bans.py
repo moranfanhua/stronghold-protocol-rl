@@ -83,7 +83,7 @@ class TestManualImportAndBans(unittest.TestCase):
             self.assertEqual(metrics["num_samples"], 7)
 
     def test_p1_real_video_json_board_and_equips(self) -> None:
-        p1_path = Path("D:/Documents/weishu-train/data/manual/p1_mlynar_kazimierz.json")
+        p1_path = Path("D:/Documents/weishu-train/data/manual/p001_mlynar_kazimierz.json")
         if not p1_path.exists():
             self.skipTest("P1 manual JSON not present")
         raw = json.loads(p1_path.read_text(encoding="utf-8"))
@@ -98,7 +98,7 @@ class TestManualImportAndBans(unittest.TestCase):
         self.assertEqual(len(r14_snap["bench"]), 7)
 
     def test_p2_real_video_json_active_strategy_and_boards(self) -> None:
-        p2_path = Path("D:/Documents/weishu-train/data/manual/p2_zima_ursus.json")
+        p2_path = Path("D:/Documents/weishu-train/data/manual/p002_zima_ursus.json")
         if not p2_path.exists():
             self.skipTest("P2 manual JSON not present")
         raw = json.loads(p2_path.read_text(encoding="utf-8"))
