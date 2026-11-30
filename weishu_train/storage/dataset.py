@@ -23,6 +23,7 @@ class EpisodeBuffer:
     worker_id: str
     strategy: str = ""
     theme: str = "Regulation"
+    map_id: str = ""
     target: int = 3
     policy_name: str = "rule"
     opening_bans: dict[str, Any] = field(default_factory=dict)
@@ -43,6 +44,7 @@ class EpisodeBuffer:
             "worker_id": self.worker_id,
             "strategy": self.strategy,
             "theme": self.theme,
+            "map_id": self.map_id,
             "target": self.target,
             "policy_name": self.policy_name,
             "opening_bans": self.opening_bans,

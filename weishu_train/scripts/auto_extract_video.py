@@ -207,9 +207,20 @@ def detect_video_windows(
             windows.append([f"r{len(windows)+1:02d}", max(0.0, cur_start - 6.0), cur_end + 8.0])
 
     shutil.rmtree(scan_dir, ignore_errors=True)
+    map_id = ""
+    map_score = -1.0
+    if opening_info_file:
+        try:
+            from weishu_train.data.map_catalog import identify_map_from_image
+
+            map_id, map_score = identify_map_from_image(out_dir / opening_info_file, mode="minimap")
+        except Exception:
+            map_id = ""
     return {
         "video": str(video_path),
         "opening_info": opening_info_file,
+        "map_id": map_id,
+        "map_score": map_score,
         "strategy_select": strategy_select_file,
         "squad_select": squad_select_file,
         "ending_settlement": ending_file,
@@ -241,6 +252,8 @@ def auto_extract_video(
         "video": str(video_path),
         "video_name": video_path.name,
         "opening_info": pass1["opening_info"],
+        "map_id": pass1.get("map_id", ""),
+        "map_score": pass1.get("map_score", -1.0),
         "strategy_select": pass1["strategy_select"],
         "squad_select": pass1["squad_select"],
         "ending_settlement": pass1["ending_settlement"],

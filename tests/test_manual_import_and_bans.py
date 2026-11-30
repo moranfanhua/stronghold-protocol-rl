@@ -105,6 +105,7 @@ class TestManualImportAndBans(unittest.TestCase):
         catalog = BattleDataCatalog.from_maa_root(MAA_ROOT) if (MAA_ROOT / "resource/battle_data.json").exists() else BattleDataCatalog.empty()
         ep = compile_manual_episode(raw, catalog, strict_names=bool(catalog.by_name))
         self.assertTrue(ep["cleared"])
+        self.assertEqual(ep["map_id"], "map_12")
         self.assertEqual(ep["strategy"], "怒潮凛冬")
         self.assertEqual(len(ep["opening_bans"]["banned_pacts"]), 10)
         self.assertEqual(len(ep["strategy_skill_transitions"]), 6)
@@ -142,6 +143,55 @@ class TestManualImportAndBans(unittest.TestCase):
             strat_samples = build_strategy_samples(ds, encoder)
             self.assertEqual(len(strat_samples), 1)
             self.assertEqual(len(strat_samples[0].candidate_feats[0]), STRATEGY_FEAT_DIM)
+
+    def test_map_catalog_and_server_propagation(self) -> None:
+        from weishu_train.config import AppConfig
+        from weishu_train.data.map_catalog import ASSETS_MAPS_DIR, MAP_BY_ID, identify_map_from_image
+        from weishu_train.server.app import PolicyServerState
+
+        self.assertEqual(len(MAP_BY_ID), 10)
+        ref_04 = ASSETS_MAPS_DIR / "map_04.png"
+        self.assertTrue(ref_04.exists())
+        mid, score = identify_map_from_image(ref_04, mode="crop")
+        self.assertEqual(mid, "map_04")
+        self.assertGreater(score, 0.9)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = AppConfig()
+            cfg.data_dir = Path(tmp) / "data"
+            srv = PolicyServerState(cfg)
+            start_res = srv.handle_episode_start(
+                {
+                    "worker_id": "maa-test",
+                    "strategy": "怒潮凛冬",
+                    "theme": "Regulation",
+                    "map_image": str(ref_04),
+                }
+            )
+            self.assertEqual(start_res["map_id"], "map_04")
+            ep_id = start_res["episode_id"]
+            srv.handle_act_prep(
+                {
+                    "worker_id": "maa-test",
+                    "episode_id": ep_id,
+                    "round": 1,
+                    "gold": 4,
+                    "shop_cards": [],
+                }
+            )
+            fin = srv.handle_feedback_match(
+                {
+                    "worker_id": "maa-test",
+                    "episode_id": ep_id,
+                    "cleared": False,
+                    "final_round": 1,
+                }
+            )
+            self.assertTrue(fin["ok"])
+            saved = list(srv.dataset.iter_episodes())
+            self.assertEqual(len(saved), 1)
+            self.assertEqual(saved[0]["map_id"], "map_04")
+            self.assertEqual(saved[0]["prep_transitions"][0]["state"]["map_id"], "map_04")
 
 
 if __name__ == "__main__":

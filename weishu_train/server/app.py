@@ -11,6 +11,7 @@ from typing import Any
 
 from weishu_train.config import AppConfig
 from weishu_train.data.battle_data import BattleDataCatalog
+from weishu_train.data.map_catalog import identify_map_from_image
 from weishu_train.data.operator_pacts import enrich_prep_state, load_operator_pacts
 from weishu_train.features.encoder import FeatureEncoder
 from weishu_train.policies.base import BasePolicy
@@ -79,6 +80,14 @@ class PolicyServerState:
         strategy = str(payload.get("strategy", ""))
         theme = str(payload.get("theme", "Regulation"))
         target = int(payload.get("target", 3))
+        map_id = str(payload.get("map_id", ""))
+        map_score = -1.0
+        map_image = str(payload.get("map_image", ""))
+        if not map_id and map_image:
+            try:
+                map_id, map_score = identify_map_from_image(map_image, mode="auto")
+            except Exception:
+                map_id = ""
         opening_bans = OpeningBans.from_dict(payload.get("opening_bans")).to_dict()
         with self._lock:
             ep_id = self.dataset.new_episode_id(worker_id)
@@ -87,13 +96,20 @@ class PolicyServerState:
                 worker_id=worker_id,
                 strategy=strategy,
                 theme=theme,
+                map_id=map_id,
                 target=target,
                 policy_name=str(payload.get("policy_name", self.policy.name)),
                 opening_bans=opening_bans,
             )
             self._active[ep_id] = buf
             self._worker_ep[worker_id] = ep_id
-        return {"ok": True, "episode_id": ep_id, "policy_name": buf.policy_name}
+        return {
+            "ok": True,
+            "episode_id": ep_id,
+            "policy_name": buf.policy_name,
+            "map_id": map_id,
+            "map_score": map_score,
+        }
 
     def handle_act_prep(self, payload: dict[str, Any]) -> dict[str, Any]:
         state = enrich_prep_state(PrepState.from_dict(payload), self.operator_pacts)
@@ -101,6 +117,10 @@ class PolicyServerState:
             policy = self.policy
             buf = self._get_or_create_episode(state.worker_id, state.episode_id, state.strategy)
             state.episode_id = buf.episode_id
+            if not state.map_id and buf.map_id:
+                state.map_id = buf.map_id
+            elif state.map_id and not buf.map_id:
+                buf.map_id = state.map_id
             if state.hp >= 0:
                 buf.last_hp = state.hp
             if state.opening_bans.is_empty() and buf.opening_bans:
@@ -131,6 +151,10 @@ class PolicyServerState:
             policy = self.policy
             buf = self._get_or_create_episode(state.worker_id, state.episode_id)
             state.episode_id = buf.episode_id
+            if not state.map_id and buf.map_id:
+                state.map_id = buf.map_id
+            elif state.map_id and not buf.map_id:
+                buf.map_id = state.map_id
         resp = policy.select_deploy(state)
         with self._lock:
             buf.deploy_transitions.append(
@@ -165,6 +189,8 @@ class PolicyServerState:
             action_id = str(payload.get("action", "done"))
             with self._lock:
                 buf = self._get_or_create_episode(state.worker_id, state.episode_id, state.strategy)
+                if not state.map_id and buf.map_id:
+                    state.map_id = buf.map_id
                 if state.hp >= 0:
                     buf.last_hp = state.hp
                 if state.opening_bans.is_empty() and buf.opening_bans:
@@ -191,6 +217,8 @@ class PolicyServerState:
             tile_key = payload.get("tile_key")
             with self._lock:
                 buf = self._get_or_create_episode(state.worker_id, state.episode_id)
+                if not state.map_id and buf.map_id:
+                    state.map_id = buf.map_id
                 buf.deploy_transitions.append(
                     {
                         "ts": time.time(),

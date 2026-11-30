@@ -116,6 +116,7 @@ def compile_manual_episode(
     strategy_cost_discount_pact = str(strategy_info.get("discount_on_buy_pact", ""))
     strategy_reset_cost = int(strategy_info.get("reset_cost", -1))
     theme = str(raw.get("theme", "Regulation"))
+    map_id = str(raw.get("map_id", ""))
     cleared = bool(raw.get("cleared", False))
     max_hp = int(raw.get("max_hp", 30))
 
@@ -197,6 +198,7 @@ def compile_manual_episode(
     strategy_pick_state = StrategyPickState(
         worker_id=worker_id,
         mode=str(raw.get("mode", "coop_abyss")),
+        map_id=map_id,
         boss=str(raw.get("boss", "")),
         elite_enemies=[str(e) for e in raw.get("elite_enemies", []) if e],
         opening_bans=opening_bans,
@@ -301,6 +303,7 @@ def compile_manual_episode(
             slots_left = max(0, max_slots - len(board_occ))
             state = PrepState(
                 worker_id=worker_id,
+                map_id=map_id,
                 strategy=strategy,
                 strategy_is_active=strategy_is_active,
                 strategy_ready=strat_ready,
@@ -524,6 +527,7 @@ def compile_manual_episode(
                     ]
                     dep_state = DeployState(
                         worker_id=worker_id,
+                        map_id=map_id,
                         round=round_num,
                         oper_name=card.name,
                         oper_tier=card.tier,
@@ -616,6 +620,7 @@ def compile_manual_episode(
         "worker_id": worker_id,
         "strategy": strategy,
         "theme": theme,
+        "map_id": map_id,
         "target": int(raw.get("target", 3)),
         "policy_name": policy_name,
         "opening_bans": opening_bans.to_dict(),

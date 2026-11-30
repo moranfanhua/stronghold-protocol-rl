@@ -176,6 +176,7 @@ class PurchaseEntry:
 class PrepState:
     worker_id: str = "maa-0"
     episode_id: str = ""
+    map_id: str = ""
     strategy: str = ""
     strategy_is_active: bool = False
     strategy_ready: bool = False
@@ -217,6 +218,7 @@ class PrepState:
         state = cls(
             worker_id=str(d.get("worker_id", "maa-0")),
             episode_id=str(d.get("episode_id", "")),
+            map_id=str(d.get("map_id", "")),
             strategy=str(d.get("strategy", "")),
             strategy_is_active=bool(d.get("strategy_is_active", False)),
             strategy_ready=bool(d.get("strategy_ready", False)),
@@ -313,6 +315,7 @@ class DeployCandidate:
 class DeployState:
     worker_id: str = "maa-0"
     episode_id: str = ""
+    map_id: str = ""
     round: int = 1
     oper_name: str = ""
     oper_tier: int = 1
@@ -326,6 +329,7 @@ class DeployState:
         return cls(
             worker_id=str(d.get("worker_id", "maa-0")),
             episode_id=str(d.get("episode_id", "")),
+            map_id=str(d.get("map_id", "")),
             round=int(d.get("round", 1)),
             oper_name=str(d.get("oper_name", "")),
             oper_tier=int(d.get("oper_tier", 1)),
@@ -394,6 +398,7 @@ class StrategyPickState:
 
     worker_id: str = "maa-0"
     mode: str = "coop_abyss"
+    map_id: str = ""
     boss: str = ""
     elite_enemies: list[str] = field(default_factory=list)
     opening_bans: OpeningBans = field(default_factory=OpeningBans)
@@ -407,6 +412,7 @@ class StrategyPickState:
         return cls(
             worker_id=str(d.get("worker_id", "maa-0")),
             mode=str(d.get("mode", "coop_abyss")),
+            map_id=str(d.get("map_id", "")),
             boss=str(d.get("boss", "")),
             elite_enemies=[str(e) for e in d.get("elite_enemies", []) if e],
             opening_bans=OpeningBans.from_dict(d.get("opening_bans")),

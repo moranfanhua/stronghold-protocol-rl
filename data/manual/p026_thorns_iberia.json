@@ -3,6 +3,7 @@
   "worker_id": "vlm_p26",
   "policy_name": "streamer_mingjiu",
   "theme": "Regulation",
+  "map_id": "map_06",
   "mode": "coop_abyss",
   "strategy": "引星棘刺",
   "strategy_info": {
@@ -10,43 +11,244 @@
     "is_active": true,
     "initial_cost": 1,
     "reset_cost": 1,
-    "pos": [1192, 190, 79, 88]
+    "pos": [
+      1192,
+      190,
+      79,
+      88
+    ]
   },
   "boss": "假想敌：鳍",
-  "elite_enemies": ["特训敌人·折射", "特训敌人·元素", "特训敌人·复苏"],
+  "elite_enemies": [
+    "特训敌人·折射",
+    "特训敌人·元素",
+    "特训敌人·复苏"
+  ],
   "cleared": true,
   "max_hp": 23,
   "squad": {},
   "opening_bans": {
     "banned_opers": [],
     "banned_pacts": [
-      { "name": "萨尔贡",   "kind": "pact", "target": "萨尔贡",   "slot": 5,  "pos": [457, 204, 72, 72] },
-      { "name": "谢拉格",   "kind": "pact", "target": "谢拉格",   "slot": 6,  "pos": [539, 204, 72, 72] },
-      { "name": "卡西米尔", "kind": "pact", "target": "卡西米尔", "slot": 7,  "pos": [621, 204, 72, 72] },
-      { "name": "乌萨斯",   "kind": "pact", "target": "乌萨斯",   "slot": 8,  "pos": [703, 204, 72, 72] },
-      { "name": "莱塔尼亚", "kind": "pact", "target": "莱塔尼亚", "slot": 9,  "pos": [785, 204, 72, 72] },
-      { "name": "精准",     "kind": "pact", "target": "精准",     "slot": 11, "pos": [129, 559, 72, 72] },
-      { "name": "坚守",     "kind": "pact", "target": "坚守",     "slot": 12, "pos": [211, 559, 72, 72] },
-      { "name": "助力",     "kind": "pact", "target": "助力",     "slot": 13, "pos": [293, 559, 72, 72] },
-      { "name": "突袭",     "kind": "pact", "target": "突袭",     "slot": 14, "pos": [375, 559, 72, 72] },
-      { "name": "不屈",     "kind": "pact", "target": "不屈",     "slot": 15, "pos": [457, 559, 72, 72] }
+      {
+        "name": "萨尔贡",
+        "kind": "pact",
+        "target": "萨尔贡",
+        "slot": 5,
+        "pos": [
+          457,
+          204,
+          72,
+          72
+        ]
+      },
+      {
+        "name": "谢拉格",
+        "kind": "pact",
+        "target": "谢拉格",
+        "slot": 6,
+        "pos": [
+          539,
+          204,
+          72,
+          72
+        ]
+      },
+      {
+        "name": "卡西米尔",
+        "kind": "pact",
+        "target": "卡西米尔",
+        "slot": 7,
+        "pos": [
+          621,
+          204,
+          72,
+          72
+        ]
+      },
+      {
+        "name": "乌萨斯",
+        "kind": "pact",
+        "target": "乌萨斯",
+        "slot": 8,
+        "pos": [
+          703,
+          204,
+          72,
+          72
+        ]
+      },
+      {
+        "name": "莱塔尼亚",
+        "kind": "pact",
+        "target": "莱塔尼亚",
+        "slot": 9,
+        "pos": [
+          785,
+          204,
+          72,
+          72
+        ]
+      },
+      {
+        "name": "精准",
+        "kind": "pact",
+        "target": "精准",
+        "slot": 11,
+        "pos": [
+          129,
+          559,
+          72,
+          72
+        ]
+      },
+      {
+        "name": "坚守",
+        "kind": "pact",
+        "target": "坚守",
+        "slot": 12,
+        "pos": [
+          211,
+          559,
+          72,
+          72
+        ]
+      },
+      {
+        "name": "助力",
+        "kind": "pact",
+        "target": "助力",
+        "slot": 13,
+        "pos": [
+          293,
+          559,
+          72,
+          72
+        ]
+      },
+      {
+        "name": "突袭",
+        "kind": "pact",
+        "target": "突袭",
+        "slot": 14,
+        "pos": [
+          375,
+          559,
+          72,
+          72
+        ]
+      },
+      {
+        "name": "不屈",
+        "kind": "pact",
+        "target": "不屈",
+        "slot": 15,
+        "pos": [
+          457,
+          559,
+          72,
+          72
+        ]
+      }
     ],
     "regulation_bans": []
   },
   "strategy_selection": {
     "pick_order": 4,
-    "teammate_strategies": ["小贾斯汀", "歌蕾蒂娅", "克莱门莎"],
+    "teammate_strategies": [
+      "小贾斯汀",
+      "歌蕾蒂娅",
+      "克莱门莎"
+    ],
     "candidates": [
-      { "name": "佩佩",     "category": "pact", "required_pacts": ["萨尔贡"],   "disabled_by_ban": true,  "taken_by_teammate": false },
-      { "name": "德米特里", "category": "pact", "required_pacts": ["叙拉古"],   "disabled_by_ban": false, "taken_by_teammate": false },
-      { "name": "歌蕾蒂娅", "category": "pact", "required_pacts": ["阿戈尔"],   "disabled_by_ban": false, "taken_by_teammate": true },
-      { "name": "克莱门莎", "category": "pact", "required_pacts": ["阿戈尔"],   "disabled_by_ban": false, "taken_by_teammate": true },
-      { "name": "玛恩纳",   "category": "pact", "required_pacts": ["卡西米尔"], "disabled_by_ban": true,  "taken_by_teammate": false },
-      { "name": "阿勒黛",   "category": "pact", "required_pacts": ["维多利亚"], "disabled_by_ban": false, "taken_by_teammate": false },
-      { "name": "灵知",     "category": "pact", "required_pacts": ["谢拉格"],   "disabled_by_ban": true,  "taken_by_teammate": false },
-      { "name": "怒潮凛冬", "category": "pact", "required_pacts": ["乌萨斯"],   "disabled_by_ban": true,  "taken_by_teammate": false },
-      { "name": "引星棘刺", "category": "pact", "required_pacts": ["伊比利亚"], "disabled_by_ban": false, "taken_by_teammate": false },
-      { "name": "小贾斯汀", "category": "general", "required_pacts": [],        "disabled_by_ban": false, "taken_by_teammate": true }
+      {
+        "name": "佩佩",
+        "category": "pact",
+        "required_pacts": [
+          "萨尔贡"
+        ],
+        "disabled_by_ban": true,
+        "taken_by_teammate": false
+      },
+      {
+        "name": "德米特里",
+        "category": "pact",
+        "required_pacts": [
+          "叙拉古"
+        ],
+        "disabled_by_ban": false,
+        "taken_by_teammate": false
+      },
+      {
+        "name": "歌蕾蒂娅",
+        "category": "pact",
+        "required_pacts": [
+          "阿戈尔"
+        ],
+        "disabled_by_ban": false,
+        "taken_by_teammate": true
+      },
+      {
+        "name": "克莱门莎",
+        "category": "pact",
+        "required_pacts": [
+          "阿戈尔"
+        ],
+        "disabled_by_ban": false,
+        "taken_by_teammate": true
+      },
+      {
+        "name": "玛恩纳",
+        "category": "pact",
+        "required_pacts": [
+          "卡西米尔"
+        ],
+        "disabled_by_ban": true,
+        "taken_by_teammate": false
+      },
+      {
+        "name": "阿勒黛",
+        "category": "pact",
+        "required_pacts": [
+          "维多利亚"
+        ],
+        "disabled_by_ban": false,
+        "taken_by_teammate": false
+      },
+      {
+        "name": "灵知",
+        "category": "pact",
+        "required_pacts": [
+          "谢拉格"
+        ],
+        "disabled_by_ban": true,
+        "taken_by_teammate": false
+      },
+      {
+        "name": "怒潮凛冬",
+        "category": "pact",
+        "required_pacts": [
+          "乌萨斯"
+        ],
+        "disabled_by_ban": true,
+        "taken_by_teammate": false
+      },
+      {
+        "name": "引星棘刺",
+        "category": "pact",
+        "required_pacts": [
+          "伊比利亚"
+        ],
+        "disabled_by_ban": false,
+        "taken_by_teammate": false
+      },
+      {
+        "name": "小贾斯汀",
+        "category": "general",
+        "required_pacts": [],
+        "disabled_by_ban": false,
+        "taken_by_teammate": true
+      }
     ]
   },
   "rounds": [
@@ -58,21 +260,76 @@
       "upgrade_cost": 5,
       "equip_count": 0,
       "active_pacts": {},
-      "strategy_skill": { "ready": false, "cost": 1 },
+      "strategy_skill": {
+        "ready": false,
+        "cost": 1
+      },
       "shop": [
-        { "name": "坚守盾牌", "cost": 1, "tier": 1, "is_oper": false },
-        ["褐果", 2, 1, ["聚合"]],
-        ["霜叶", 2, 1, ["灵巧"]],
-        ["拜松", 2, 1, ["炎"]]
+        {
+          "name": "坚守盾牌",
+          "cost": 1,
+          "tier": 1,
+          "is_oper": false
+        },
+        [
+          "褐果",
+          2,
+          1,
+          [
+            "聚合"
+          ]
+        ],
+        [
+          "霜叶",
+          2,
+          1,
+          [
+            "灵巧"
+          ]
+        ],
+        [
+          "拜松",
+          2,
+          1,
+          [
+            "炎"
+          ]
+        ]
       ],
       "steps": [
-        { "action": "buy:1", "deploy": "path0" },
-        { "action": "buy:2", "deploy": "path1" },
+        {
+          "action": "buy:1",
+          "deploy": "path0"
+        },
+        {
+          "action": "buy:2",
+          "deploy": "path1"
+        },
         "done"
       ],
       "final_board": [
-        { "oper": "褐果", "tile": [2, 3], "tier": 1, "elite": false, "dir": "right", "equips": [] },
-        { "oper": "霜叶", "tile": [2, 4], "tier": 1, "elite": false, "dir": "right", "equips": [] }
+        {
+          "oper": "褐果",
+          "tile": [
+            2,
+            3
+          ],
+          "tier": 1,
+          "elite": false,
+          "dir": "right",
+          "equips": []
+        },
+        {
+          "oper": "霜叶",
+          "tile": [
+            2,
+            4
+          ],
+          "tier": 1,
+          "elite": false,
+          "dir": "right",
+          "equips": []
+        }
       ],
       "bench": [],
       "round_won": true,
@@ -85,18 +342,56 @@
       "maxed": false,
       "upgrade_cost": 4,
       "equip_count": 0,
-      "active_pacts": { "灵巧": 2, "聚合": 2 },
-      "strategy_skill": { "ready": false, "cost": 1 },
+      "active_pacts": {
+        "灵巧": 2,
+        "聚合": 2
+      },
+      "strategy_skill": {
+        "ready": false,
+        "cost": 1
+      },
       "shop": [
-        { "name": "盟约之币", "cost": 1, "tier": 4, "is_oper": false },
-        ["褐果", 2, 1, ["聚合"]],
-        ["拉普兰德", 2, 1, ["叙拉古"]],
-        ["褐果", 2, 1, ["聚合"]]
+        {
+          "name": "盟约之币",
+          "cost": 1,
+          "tier": 4,
+          "is_oper": false
+        },
+        [
+          "褐果",
+          2,
+          1,
+          [
+            "聚合"
+          ]
+        ],
+        [
+          "拉普兰德",
+          2,
+          1,
+          [
+            "叙拉古"
+          ]
+        ],
+        [
+          "褐果",
+          2,
+          1,
+          [
+            "聚合"
+          ]
+        ]
       ],
       "steps": [
         "buy:0",
-        { "action": "buy:1", "deploy": "safe0" },
-        { "action": "buy:2", "deploy": "path2" },
+        {
+          "action": "buy:1",
+          "deploy": "safe0"
+        },
+        {
+          "action": "buy:2",
+          "deploy": "path2"
+        },
         "done"
       ],
       "round_won": true,
@@ -109,24 +404,84 @@
       "maxed": false,
       "upgrade_cost": 3,
       "equip_count": 0,
-      "active_pacts": { "聚合": 4, "灵巧": 2, "叙拉古": 2 },
-      "strategy_skill": { "ready": false, "cost": 1 },
+      "active_pacts": {
+        "聚合": 4,
+        "灵巧": 2,
+        "叙拉古": 2
+      },
+      "strategy_skill": {
+        "ready": false,
+        "cost": 1
+      },
       "shop": [
-        { "name": "雪祀之衣", "cost": 1, "tier": 1, "is_oper": false },
-        ["卡达", 2, 1, ["奥术"]],
-        ["霜叶", 2, 1, ["灵巧"]],
-        ["褐果", 2, 1, ["聚合"]]
+        {
+          "name": "雪祀之衣",
+          "cost": 1,
+          "tier": 1,
+          "is_oper": false
+        },
+        [
+          "卡达",
+          2,
+          1,
+          [
+            "奥术"
+          ]
+        ],
+        [
+          "霜叶",
+          2,
+          1,
+          [
+            "灵巧"
+          ]
+        ],
+        [
+          "褐果",
+          2,
+          1,
+          [
+            "聚合"
+          ]
+        ]
       ],
       "steps": [
-        { "action": "upgrade", "after_upgrade_cost": 8 },
+        {
+          "action": "upgrade",
+          "after_upgrade_cost": 8
+        },
         "buy:3",
         {
           "action": "reward_pick",
           "slot": 0,
           "reward_shop": [
-            ["海沫", 0, 3, ["伊比利亚", "不屈"]],
-            ["深巡", 0, 3, ["阿戈尔", "坚守"]],
-            ["青枳", 0, 3, ["坚守", "迅捷"]]
+            [
+              "海沫",
+              0,
+              3,
+              [
+                "伊比利亚",
+                "不屈"
+              ]
+            ],
+            [
+              "深巡",
+              0,
+              3,
+              [
+                "阿戈尔",
+                "坚守"
+              ]
+            ],
+            [
+              "青枳",
+              0,
+              3,
+              [
+                "坚守",
+                "迅捷"
+              ]
+            ]
           ]
         },
         "done"
@@ -141,35 +496,144 @@
       "maxed": false,
       "upgrade_cost": 7,
       "equip_count": 0,
-      "active_pacts": { "聚合": 8, "灵巧": 4, "叙拉古": 2 },
-      "strategy_skill": { "ready": false, "cost": 1 },
+      "active_pacts": {
+        "聚合": 8,
+        "灵巧": 4,
+        "叙拉古": 2
+      },
+      "strategy_skill": {
+        "ready": false,
+        "cost": 1
+      },
       "shop": [
-        { "name": "紧急调度券", "cost": 2, "tier": 2, "is_oper": false },
-        ["安哲拉", 3, 2, ["阿戈尔", "灵巧"]],
-        ["波登可", 3, 2, ["聚合", "远见"]],
-        ["复奏", 3, 4, ["莱塔尼亚", "叙拉古", "奇迹"]],
-        ["复奏", 3, 4, ["莱塔尼亚", "叙拉古", "奇迹"]]
+        {
+          "name": "紧急调度券",
+          "cost": 2,
+          "tier": 2,
+          "is_oper": false
+        },
+        [
+          "安哲拉",
+          3,
+          2,
+          [
+            "阿戈尔",
+            "灵巧"
+          ]
+        ],
+        [
+          "波登可",
+          3,
+          2,
+          [
+            "聚合",
+            "远见"
+          ]
+        ],
+        [
+          "复奏",
+          3,
+          4,
+          [
+            "莱塔尼亚",
+            "叙拉古",
+            "奇迹"
+          ]
+        ],
+        [
+          "复奏",
+          3,
+          4,
+          [
+            "莱塔尼亚",
+            "叙拉古",
+            "奇迹"
+          ]
+        ]
       ],
       "steps": [
         {
           "action": "refresh",
           "refresh_cost": 1,
           "new_shop": [
-            { "name": "维多利亚推荐信", "cost": 2, "tier": 4, "is_oper": false },
-            ["锡人", 3, 2, ["投资人"]],
-            ["Miss.Christine", 3, 2, ["维多利亚", "绝技"]],
-            ["锡人", 3, 2, ["投资人"]],
-            ["哈洛德", 3, 3, ["维多利亚", "绝技"]]
+            {
+              "name": "维多利亚推荐信",
+              "cost": 2,
+              "tier": 4,
+              "is_oper": false
+            },
+            [
+              "锡人",
+              3,
+              2,
+              [
+                "投资人"
+              ]
+            ],
+            [
+              "Miss.Christine",
+              3,
+              2,
+              [
+                "维多利亚",
+                "绝技"
+              ]
+            ],
+            [
+              "锡人",
+              3,
+              2,
+              [
+                "投资人"
+              ]
+            ],
+            [
+              "哈洛德",
+              3,
+              3,
+              [
+                "维多利亚",
+                "绝技"
+              ]
+            ]
           ]
         },
         {
           "action": "refresh",
           "refresh_cost": 1,
           "new_shop": [
-            { "name": "维多利亚推荐信", "cost": 2, "tier": 4, "is_oper": false },
-            ["霜叶", 2, 1, ["灵巧"]],
-            ["Miss.Christine", 3, 2, ["维多利亚", "绝技"]],
-            ["云迹", 3, 3, ["灵巧", "奇迹"]]
+            {
+              "name": "维多利亚推荐信",
+              "cost": 2,
+              "tier": 4,
+              "is_oper": false
+            },
+            [
+              "霜叶",
+              2,
+              1,
+              [
+                "灵巧"
+              ]
+            ],
+            [
+              "Miss.Christine",
+              3,
+              2,
+              [
+                "维多利亚",
+                "绝技"
+              ]
+            ],
+            [
+              "云迹",
+              3,
+              3,
+              [
+                "灵巧",
+                "奇迹"
+              ]
+            ]
           ]
         },
         "buy:3",
@@ -185,49 +649,220 @@
       "maxed": false,
       "upgrade_cost": 6,
       "equip_count": 0,
-      "active_pacts": { "灵巧": 9, "聚合": 8, "伊比利亚": 4 },
-      "strategy_skill": { "ready": false, "cost": 1 },
+      "active_pacts": {
+        "灵巧": 9,
+        "聚合": 8,
+        "伊比利亚": 4
+      },
+      "strategy_skill": {
+        "ready": false,
+        "cost": 1
+      },
       "shop": [
-        { "name": "虹彩活血饮料", "cost": 1, "tier": 1, "is_oper": false },
-        ["霜叶", 2, 1, ["灵巧"]],
-        ["Miss.Christine", 3, 2, ["维多利亚", "绝技"]],
-        ["奥斯塔", 3, 2, ["叙拉古", "绝技"]],
-        ["安哲拉", 3, 2, ["阿戈尔", "灵巧"]]
+        {
+          "name": "虹彩活血饮料",
+          "cost": 1,
+          "tier": 1,
+          "is_oper": false
+        },
+        [
+          "霜叶",
+          2,
+          1,
+          [
+            "灵巧"
+          ]
+        ],
+        [
+          "Miss.Christine",
+          3,
+          2,
+          [
+            "维多利亚",
+            "绝技"
+          ]
+        ],
+        [
+          "奥斯塔",
+          3,
+          2,
+          [
+            "叙拉古",
+            "绝技"
+          ]
+        ],
+        [
+          "安哲拉",
+          3,
+          2,
+          [
+            "阿戈尔",
+            "灵巧"
+          ]
+        ]
       ],
       "steps": [
-        { "action": "upgrade", "after_upgrade_cost": 11 },
+        {
+          "action": "upgrade",
+          "after_upgrade_cost": 11
+        },
         "buy:1",
         {
           "action": "reward_pick",
           "slot": 0,
           "reward_shop": [
-            ["涤火杰西卡", 0, 4, ["维多利亚", "坚守"]],
-            ["白铁", 0, 4, ["维多利亚", "助力"]],
-            ["寒檀", 0, 4, ["迅捷", "远见"]]
+            [
+              "涤火杰西卡",
+              0,
+              4,
+              [
+                "维多利亚",
+                "坚守"
+              ]
+            ],
+            [
+              "白铁",
+              0,
+              4,
+              [
+                "维多利亚",
+                "助力"
+              ]
+            ],
+            [
+              "寒檀",
+              0,
+              4,
+              [
+                "迅捷",
+                "远见"
+              ]
+            ]
           ]
         },
         {
           "action": "refresh",
           "refresh_cost": 1,
           "new_shop": [
-            { "name": "乌萨斯呼吸器", "cost": 2, "tier": 3, "is_oper": false },
-            ["安哲拉", 3, 2, ["阿戈尔", "灵巧"]],
-            ["水灯心", 3, 2, ["维多利亚", "独行"]],
-            ["伺夜", 3, 2, ["叙拉古", "绝技"]],
-            ["瑰盐", 3, 2, ["伊比利亚", "聚合"]]
+            {
+              "name": "乌萨斯呼吸器",
+              "cost": 2,
+              "tier": 3,
+              "is_oper": false
+            },
+            [
+              "安哲拉",
+              3,
+              2,
+              [
+                "阿戈尔",
+                "灵巧"
+              ]
+            ],
+            [
+              "水灯心",
+              3,
+              2,
+              [
+                "维多利亚",
+                "独行"
+              ]
+            ],
+            [
+              "伺夜",
+              3,
+              2,
+              [
+                "叙拉古",
+                "绝技"
+              ]
+            ],
+            [
+              "瑰盐",
+              3,
+              2,
+              [
+                "伊比利亚",
+                "聚合"
+              ]
+            ]
           ]
         },
         "done"
       ],
       "final_board": [
-        { "oper": "褐果", "tile": [1, 3], "tier": 1, "elite": true, "dir": "right", "equips": [] },
-        { "oper": "涤火杰西卡", "tile": [2, 2], "tier": 4, "elite": false, "dir": "right", "equips": ["机动盾牌"] },
-        { "oper": "拉普兰德", "tile": [2, 3], "tier": 1, "elite": false, "dir": "right", "equips": [] },
-        { "oper": "云迹", "tile": [2, 4], "tier": 3, "elite": false, "dir": "right", "equips": [] },
-        { "oper": "海沫", "tile": [2, 5], "tier": 3, "elite": false, "dir": "right", "equips": [] },
-        { "oper": "霜叶", "tile": [1, 6], "tier": 1, "elite": true, "dir": "right", "equips": [] }
+        {
+          "oper": "褐果",
+          "tile": [
+            1,
+            3
+          ],
+          "tier": 1,
+          "elite": true,
+          "dir": "right",
+          "equips": []
+        },
+        {
+          "oper": "涤火杰西卡",
+          "tile": [
+            2,
+            2
+          ],
+          "tier": 4,
+          "elite": false,
+          "dir": "right",
+          "equips": [
+            "机动盾牌"
+          ]
+        },
+        {
+          "oper": "拉普兰德",
+          "tile": [
+            2,
+            3
+          ],
+          "tier": 1,
+          "elite": false,
+          "dir": "right",
+          "equips": []
+        },
+        {
+          "oper": "云迹",
+          "tile": [
+            2,
+            4
+          ],
+          "tier": 3,
+          "elite": false,
+          "dir": "right",
+          "equips": []
+        },
+        {
+          "oper": "海沫",
+          "tile": [
+            2,
+            5
+          ],
+          "tier": 3,
+          "elite": false,
+          "dir": "right",
+          "equips": []
+        },
+        {
+          "oper": "霜叶",
+          "tile": [
+            1,
+            6
+          ],
+          "tier": 1,
+          "elite": true,
+          "dir": "right",
+          "equips": []
+        }
       ],
-      "bench": ["维多利亚推荐信"],
+      "bench": [
+        "维多利亚推荐信"
+      ],
       "round_won": true,
       "hp_delta": 0
     },
@@ -238,14 +873,58 @@
       "maxed": false,
       "upgrade_cost": 10,
       "equip_count": 1,
-      "active_pacts": { "灵巧": 14, "聚合": 8, "伊比利亚": 4 },
-      "strategy_skill": { "ready": true, "cost": 1 },
+      "active_pacts": {
+        "灵巧": 14,
+        "聚合": 8,
+        "伊比利亚": 4
+      },
+      "strategy_skill": {
+        "ready": true,
+        "cost": 1
+      },
       "shop": [
-        { "name": "乌萨斯呼吸器", "cost": 2, "tier": 3, "is_oper": false },
-        ["安哲拉", 3, 2, ["阿戈尔", "灵巧"]],
-        ["水灯心", 3, 2, ["维多利亚", "独行"]],
-        ["伺夜", 3, 2, ["叙拉古", "绝技"]],
-        ["瑰盐", 3, 2, ["伊比利亚", "聚合"]]
+        {
+          "name": "乌萨斯呼吸器",
+          "cost": 2,
+          "tier": 3,
+          "is_oper": false
+        },
+        [
+          "安哲拉",
+          3,
+          2,
+          [
+            "阿戈尔",
+            "灵巧"
+          ]
+        ],
+        [
+          "水灯心",
+          3,
+          2,
+          [
+            "维多利亚",
+            "独行"
+          ]
+        ],
+        [
+          "伺夜",
+          3,
+          2,
+          [
+            "叙拉古",
+            "绝技"
+          ]
+        ],
+        [
+          "瑰盐",
+          3,
+          2,
+          [
+            "伊比利亚",
+            "聚合"
+          ]
+        ]
       ],
       "steps": [
         "buy:4",
@@ -253,16 +932,63 @@
           "action": "refresh",
           "refresh_cost": 1,
           "new_shop": [
-            { "name": "简易通讯机", "cost": 1, "tier": 2, "is_oper": false },
-            ["拉普兰德", 2, 1, ["叙拉古"]],
-            ["幽灵鲨", 2, 2, ["阿戈尔"]],
-            ["Miss.Christine", 3, 2, ["维多利亚", "绝技"]],
-            ["伺夜", 3, 2, ["叙拉古", "绝技"]]
+            {
+              "name": "简易通讯机",
+              "cost": 1,
+              "tier": 2,
+              "is_oper": false
+            },
+            [
+              "拉普兰德",
+              2,
+              1,
+              [
+                "叙拉古"
+              ]
+            ],
+            [
+              "幽灵鲨",
+              2,
+              2,
+              [
+                "阿戈尔"
+              ]
+            ],
+            [
+              "Miss.Christine",
+              3,
+              2,
+              [
+                "维多利亚",
+                "绝技"
+              ]
+            ],
+            [
+              "伺夜",
+              3,
+              2,
+              [
+                "叙拉古",
+                "绝技"
+              ]
+            ]
           ]
         },
         "buy:0",
-        { "action": "strategy_skill", "cost": 1, "gained_oper": "蓝毒", "after_cost": 1, "after_ready": true },
-        { "action": "strategy_skill", "cost": 1, "gained_oper": "瑰盐", "after_cost": 1, "after_ready": false },
+        {
+          "action": "strategy_skill",
+          "cost": 1,
+          "gained_oper": "蓝毒",
+          "after_cost": 1,
+          "after_ready": true
+        },
+        {
+          "action": "strategy_skill",
+          "cost": 1,
+          "gained_oper": "瑰盐",
+          "after_cost": 1,
+          "after_ready": false
+        },
         "done"
       ],
       "round_won": true,
@@ -275,20 +1001,73 @@
       "maxed": false,
       "upgrade_cost": 9,
       "equip_count": 1,
-      "active_pacts": { "灵巧": 20, "聚合": 8, "伊比利亚": 5 },
-      "strategy_skill": { "ready": true, "cost": 1 },
+      "active_pacts": {
+        "灵巧": 20,
+        "聚合": 8,
+        "伊比利亚": 5
+      },
+      "strategy_skill": {
+        "ready": true,
+        "cost": 1
+      },
       "shop": [
-        { "name": "盟约之币", "cost": 1, "tier": 4, "is_oper": false },
-        ["拉普兰德", 2, 1, ["叙拉古"]],
-        ["幽灵鲨", 2, 2, ["阿戈尔"]],
-        ["蓝毒", 3, 2, ["伊比利亚"]],
-        ["瑰盐", 3, 2, ["伊比利亚", "聚合"]]
+        {
+          "name": "盟约之币",
+          "cost": 1,
+          "tier": 4,
+          "is_oper": false
+        },
+        [
+          "拉普兰德",
+          2,
+          1,
+          [
+            "叙拉古"
+          ]
+        ],
+        [
+          "幽灵鲨",
+          2,
+          2,
+          [
+            "阿戈尔"
+          ]
+        ],
+        [
+          "蓝毒",
+          3,
+          2,
+          [
+            "伊比利亚"
+          ]
+        ],
+        [
+          "瑰盐",
+          3,
+          2,
+          [
+            "伊比利亚",
+            "聚合"
+          ]
+        ]
       ],
       "steps": [
         "buy:3",
         "buy:4",
-        { "action": "strategy_skill", "cost": 1, "gained_oper": "深靛", "after_cost": 1, "after_ready": true },
-        { "action": "strategy_skill", "cost": 1, "gained_oper": "深靛", "after_cost": 1, "after_ready": false },
+        {
+          "action": "strategy_skill",
+          "cost": 1,
+          "gained_oper": "深靛",
+          "after_cost": 1,
+          "after_ready": true
+        },
+        {
+          "action": "strategy_skill",
+          "cost": 1,
+          "gained_oper": "深靛",
+          "after_cost": 1,
+          "after_ready": false
+        },
         "buy:2",
         "done"
       ],
@@ -302,46 +1081,186 @@
       "maxed": false,
       "upgrade_cost": 8,
       "equip_count": 1,
-      "active_pacts": { "灵巧": 26, "伊比利亚": 11, "聚合": 8 },
-      "strategy_skill": { "ready": true, "cost": 1 },
+      "active_pacts": {
+        "灵巧": 26,
+        "伊比利亚": 11,
+        "聚合": 8
+      },
+      "strategy_skill": {
+        "ready": true,
+        "cost": 1
+      },
       "shop": [
-        { "name": "盟约之币", "cost": 1, "tier": 4, "is_oper": false },
-        ["深靛", 2, 2, ["伊比利亚"]],
-        ["矩", 3, 2, ["炎"]],
-        ["复奏", 3, 4, ["莱塔尼亚", "叙拉古", "奇迹"]],
-        ["水灯心", 3, 2, ["维多利亚", "独行"]]
+        {
+          "name": "盟约之币",
+          "cost": 1,
+          "tier": 4,
+          "is_oper": false
+        },
+        [
+          "深靛",
+          2,
+          2,
+          [
+            "伊比利亚"
+          ]
+        ],
+        [
+          "矩",
+          3,
+          2,
+          [
+            "炎"
+          ]
+        ],
+        [
+          "复奏",
+          3,
+          4,
+          [
+            "莱塔尼亚",
+            "叙拉古",
+            "奇迹"
+          ]
+        ],
+        [
+          "水灯心",
+          3,
+          2,
+          [
+            "维多利亚",
+            "独行"
+          ]
+        ]
       ],
       "steps": [
         "buy:1",
-        { "action": "strategy_skill", "cost": 1, "gained_oper": "深靛", "after_cost": 1, "after_ready": true },
+        {
+          "action": "strategy_skill",
+          "cost": 1,
+          "gained_oper": "深靛",
+          "after_cost": 1,
+          "after_ready": true
+        },
         {
           "action": "reward_pick",
           "slot": 0,
           "reward_shop": [
-            ["温蒂", 0, 4, ["伊比利亚", "灵巧"]],
-            ["流明", 0, 4, ["伊比利亚", "聚合"]],
-            ["夜莺", 0, 4, ["聚合", "协防干员"]]
+            [
+              "温蒂",
+              0,
+              4,
+              [
+                "伊比利亚",
+                "灵巧"
+              ]
+            ],
+            [
+              "流明",
+              0,
+              4,
+              [
+                "伊比利亚",
+                "聚合"
+              ]
+            ],
+            [
+              "夜莺",
+              0,
+              4,
+              [
+                "聚合",
+                "协防干员"
+              ]
+            ]
           ]
         },
         {
           "action": "refresh",
           "refresh_cost": 1,
           "new_shop": [
-            { "name": "伊比利亚骨刺刀", "cost": 2, "tier": 3, "is_oper": false },
-            ["复奏", 3, 4, ["莱塔尼亚", "叙拉古", "奇迹"]],
-            ["水灯心", 3, 2, ["维多利亚", "独行"]],
-            ["斯卡蒂", 3, 3, ["阿戈尔", "突袭"]],
-            ["卡达", 2, 1, ["奥术"]]
+            {
+              "name": "伊比利亚骨刺刀",
+              "cost": 2,
+              "tier": 3,
+              "is_oper": false
+            },
+            [
+              "复奏",
+              3,
+              4,
+              [
+                "莱塔尼亚",
+                "叙拉古",
+                "奇迹"
+              ]
+            ],
+            [
+              "水灯心",
+              3,
+              2,
+              [
+                "维多利亚",
+                "独行"
+              ]
+            ],
+            [
+              "斯卡蒂",
+              3,
+              3,
+              [
+                "阿戈尔",
+                "突袭"
+              ]
+            ],
+            [
+              "卡达",
+              2,
+              1,
+              [
+                "奥术"
+              ]
+            ]
           ]
         },
-        { "action": "strategy_skill", "cost": 1, "gained_oper": "蓝毒", "after_cost": 1, "after_ready": false },
+        {
+          "action": "strategy_skill",
+          "cost": 1,
+          "gained_oper": "蓝毒",
+          "after_cost": 1,
+          "after_ready": false
+        },
         {
           "action": "reward_pick",
           "slot": 0,
           "reward_shop": [
-            ["归溟幽灵鲨", 0, 4, ["阿戈尔", "不屈"]],
-            ["斥罪", 0, 4, ["叙拉古", "不屈"]],
-            ["水月", 0, 4, ["阿戈尔", "灵巧"]]
+            [
+              "归溟幽灵鲨",
+              0,
+              4,
+              [
+                "阿戈尔",
+                "不屈"
+              ]
+            ],
+            [
+              "斥罪",
+              0,
+              4,
+              [
+                "叙拉古",
+                "不屈"
+              ]
+            ],
+            [
+              "水月",
+              0,
+              4,
+              [
+                "阿戈尔",
+                "灵巧"
+              ]
+            ]
           ]
         },
         "done"
@@ -356,42 +1275,210 @@
       "maxed": false,
       "upgrade_cost": 7,
       "equip_count": 0,
-      "active_pacts": { "灵巧": 32, "伊比利亚": 29, "聚合": 16 },
-      "strategy_skill": { "ready": true, "cost": 1 },
+      "active_pacts": {
+        "灵巧": 32,
+        "伊比利亚": 29,
+        "聚合": 16
+      },
+      "strategy_skill": {
+        "ready": true,
+        "cost": 1
+      },
       "shop": [
-        { "name": "突袭手雷", "cost": 1, "tier": 3, "is_oper": false },
-        ["吉星", 3, 3, ["迅捷"]],
-        ["风絮", 3, 2, ["聚合", "炎"]],
-        ["星极", 3, 2, ["奇迹"]],
-        ["拜松", 2, 1, ["炎"]]
+        {
+          "name": "突袭手雷",
+          "cost": 1,
+          "tier": 3,
+          "is_oper": false
+        },
+        [
+          "吉星",
+          3,
+          3,
+          [
+            "迅捷"
+          ]
+        ],
+        [
+          "风絮",
+          3,
+          2,
+          [
+            "聚合",
+            "炎"
+          ]
+        ],
+        [
+          "星极",
+          3,
+          2,
+          [
+            "奇迹"
+          ]
+        ],
+        [
+          "拜松",
+          2,
+          1,
+          [
+            "炎"
+          ]
+        ]
       ],
       "steps": [
-        { "action": "upgrade", "after_upgrade_cost": 12 },
+        {
+          "action": "upgrade",
+          "after_upgrade_cost": 12
+        },
         {
           "action": "refresh",
           "refresh_cost": 1,
           "new_shop": [
-            { "name": "迅捷作战粮", "cost": 2, "tier": 3, "is_oper": false },
-            ["斥罪", 3, 4, ["叙拉古", "不屈"]],
-            ["青枳", 3, 3, ["坚守", "迅捷"]],
-            ["吉星", 3, 3, ["迅捷"]],
-            ["余", 3, 4, ["炎", "坚守"]]
+            {
+              "name": "迅捷作战粮",
+              "cost": 2,
+              "tier": 3,
+              "is_oper": false
+            },
+            [
+              "斥罪",
+              3,
+              4,
+              [
+                "叙拉古",
+                "不屈"
+              ]
+            ],
+            [
+              "青枳",
+              3,
+              3,
+              [
+                "坚守",
+                "迅捷"
+              ]
+            ],
+            [
+              "吉星",
+              3,
+              3,
+              [
+                "迅捷"
+              ]
+            ],
+            [
+              "余",
+              3,
+              4,
+              [
+                "炎",
+                "坚守"
+              ]
+            ]
           ]
         },
         "buy:3",
         "done"
       ],
       "final_board": [
-        { "oper": "归溟幽灵鲨", "tile": [1, 3], "tier": 4, "elite": false, "dir": "right", "equips": [] },
-        { "oper": "温蒂", "tile": [1, 4], "tier": 4, "elite": false, "dir": "right", "equips": [] },
-        { "oper": "褐果", "tile": [1, 5], "tier": 1, "elite": true, "dir": "right", "equips": [] },
-        { "oper": "涤火杰西卡", "tile": [2, 2], "tier": 4, "elite": false, "dir": "right", "equips": ["机动盾牌"] },
-        { "oper": "旅骨", "tile": [2, 3], "tier": 3, "elite": false, "dir": "right", "equips": [] },
-        { "oper": "云迹", "tile": [2, 4], "tier": 3, "elite": false, "dir": "right", "equips": [] },
-        { "oper": "海沫", "tile": [2, 5], "tier": 3, "elite": false, "dir": "right", "equips": [] },
-        { "oper": "深靛", "tile": [2, 6], "tier": 2, "elite": true, "dir": "right", "equips": [] }
+        {
+          "oper": "归溟幽灵鲨",
+          "tile": [
+            1,
+            3
+          ],
+          "tier": 4,
+          "elite": false,
+          "dir": "right",
+          "equips": []
+        },
+        {
+          "oper": "温蒂",
+          "tile": [
+            1,
+            4
+          ],
+          "tier": 4,
+          "elite": false,
+          "dir": "right",
+          "equips": []
+        },
+        {
+          "oper": "褐果",
+          "tile": [
+            1,
+            5
+          ],
+          "tier": 1,
+          "elite": true,
+          "dir": "right",
+          "equips": []
+        },
+        {
+          "oper": "涤火杰西卡",
+          "tile": [
+            2,
+            2
+          ],
+          "tier": 4,
+          "elite": false,
+          "dir": "right",
+          "equips": [
+            "机动盾牌"
+          ]
+        },
+        {
+          "oper": "旅骨",
+          "tile": [
+            2,
+            3
+          ],
+          "tier": 3,
+          "elite": false,
+          "dir": "right",
+          "equips": []
+        },
+        {
+          "oper": "云迹",
+          "tile": [
+            2,
+            4
+          ],
+          "tier": 3,
+          "elite": false,
+          "dir": "right",
+          "equips": []
+        },
+        {
+          "oper": "海沫",
+          "tile": [
+            2,
+            5
+          ],
+          "tier": 3,
+          "elite": false,
+          "dir": "right",
+          "equips": []
+        },
+        {
+          "oper": "深靛",
+          "tile": [
+            2,
+            6
+          ],
+          "tier": 2,
+          "elite": true,
+          "dir": "right",
+          "equips": []
+        }
       ],
-      "bench": ["拉普兰德", "蓝毒", "蓝毒", "霜叶", "吉星"],
+      "bench": [
+        "拉普兰德",
+        "蓝毒",
+        "蓝毒",
+        "霜叶",
+        "吉星"
+      ],
       "round_won": true,
       "hp_delta": 0
     },
@@ -402,15 +1489,66 @@
       "maxed": false,
       "upgrade_cost": 11,
       "equip_count": 0,
-      "active_pacts": { "伊比利亚": 47, "灵巧": 38, "聚合": 24 },
-      "strategy_skill": { "ready": true, "cost": 1 },
+      "active_pacts": {
+        "伊比利亚": 47,
+        "灵巧": 38,
+        "聚合": 24
+      },
+      "strategy_skill": {
+        "ready": true,
+        "cost": 1
+      },
       "shop": [
-        { "name": "迅捷作战粮", "cost": 2, "tier": 3, "is_oper": false },
-        ["斥罪", 3, 4, ["叙拉古", "不屈"]],
-        ["青枳", 3, 3, ["坚守", "迅捷"]],
-        ["吉星", 3, 3, ["迅捷"]],
-        ["空弦", 3, 3, ["精准", "远见"]],
-        ["余", 3, 4, ["炎", "坚守"]]
+        {
+          "name": "迅捷作战粮",
+          "cost": 2,
+          "tier": 3,
+          "is_oper": false
+        },
+        [
+          "斥罪",
+          3,
+          4,
+          [
+            "叙拉古",
+            "不屈"
+          ]
+        ],
+        [
+          "青枳",
+          3,
+          3,
+          [
+            "坚守",
+            "迅捷"
+          ]
+        ],
+        [
+          "吉星",
+          3,
+          3,
+          [
+            "迅捷"
+          ]
+        ],
+        [
+          "空弦",
+          3,
+          3,
+          [
+            "精准",
+            "远见"
+          ]
+        ],
+        [
+          "余",
+          3,
+          4,
+          [
+            "炎",
+            "坚守"
+          ]
+        ]
       ],
       "steps": [
         "buy:2",
@@ -419,24 +1557,110 @@
           "action": "refresh",
           "refresh_cost": 1,
           "new_shop": [
-            { "name": "迅捷作战粮", "cost": 2, "tier": 3, "is_oper": false },
-            ["拜松", 2, 1, ["炎"]],
-            ["白铁", 3, 4, ["维多利亚", "助力"]],
-            ["华法琳", 3, 4, ["灵巧", "聚合"]],
-            ["水月", 3, 3, ["阿戈尔", "灵巧"]],
-            ["矩", 3, 2, ["炎"]]
+            {
+              "name": "迅捷作战粮",
+              "cost": 2,
+              "tier": 3,
+              "is_oper": false
+            },
+            [
+              "拜松",
+              2,
+              1,
+              [
+                "炎"
+              ]
+            ],
+            [
+              "白铁",
+              3,
+              4,
+              [
+                "维多利亚",
+                "助力"
+              ]
+            ],
+            [
+              "华法琳",
+              3,
+              4,
+              [
+                "灵巧",
+                "聚合"
+              ]
+            ],
+            [
+              "水月",
+              3,
+              3,
+              [
+                "阿戈尔",
+                "灵巧"
+              ]
+            ],
+            [
+              "矩",
+              3,
+              2,
+              [
+                "炎"
+              ]
+            ]
           ]
         },
         {
           "action": "refresh",
           "refresh_cost": 1,
           "new_shop": [
-            { "name": "简易通讯机", "cost": 1, "tier": 2, "is_oper": false },
-            ["吉星", 3, 3, ["迅捷"]],
-            ["流明", 3, 4, ["伊比利亚", "聚合"]],
-            ["乌有", 3, 2, ["炎"]],
-            ["安哲拉", 3, 2, ["阿戈尔", "灵巧"]],
-            ["霍尔海雅", 3, 4, ["奥术", "精准"]]
+            {
+              "name": "简易通讯机",
+              "cost": 1,
+              "tier": 2,
+              "is_oper": false
+            },
+            [
+              "吉星",
+              3,
+              3,
+              [
+                "迅捷"
+              ]
+            ],
+            [
+              "流明",
+              3,
+              4,
+              [
+                "伊比利亚",
+                "聚合"
+              ]
+            ],
+            [
+              "乌有",
+              3,
+              2,
+              [
+                "炎"
+              ]
+            ],
+            [
+              "安哲拉",
+              3,
+              2,
+              [
+                "阿戈尔",
+                "灵巧"
+              ]
+            ],
+            [
+              "霍尔海雅",
+              3,
+              4,
+              [
+                "奥术",
+                "精准"
+              ]
+            ]
           ]
         },
         "buy:2",
@@ -452,35 +1676,137 @@
       "maxed": false,
       "upgrade_cost": 10,
       "equip_count": 0,
-      "active_pacts": { "伊比利亚": 64, "聚合": 31, "灵巧": 37 },
-      "strategy_skill": { "ready": true, "cost": 1 },
+      "active_pacts": {
+        "伊比利亚": 64,
+        "聚合": 31,
+        "灵巧": 37
+      },
+      "strategy_skill": {
+        "ready": true,
+        "cost": 1
+      },
       "shop": [
-        { "name": "不退者之盾", "cost": 2, "tier": 4, "is_oper": false },
-        ["蓝毒", 3, 2, ["伊比利亚"]],
-        ["青枳", 3, 3, ["坚守", "迅捷"]],
-        ["华法琳", 3, 4, ["灵巧", "聚合"]],
-        ["蓝毒", 3, 2, ["伊比利亚"]],
-        ["拉普兰德", 2, 1, ["叙拉古"]]
+        {
+          "name": "不退者之盾",
+          "cost": 2,
+          "tier": 4,
+          "is_oper": false
+        },
+        [
+          "蓝毒",
+          3,
+          2,
+          [
+            "伊比利亚"
+          ]
+        ],
+        [
+          "青枳",
+          3,
+          3,
+          [
+            "坚守",
+            "迅捷"
+          ]
+        ],
+        [
+          "华法琳",
+          3,
+          4,
+          [
+            "灵巧",
+            "聚合"
+          ]
+        ],
+        [
+          "蓝毒",
+          3,
+          2,
+          [
+            "伊比利亚"
+          ]
+        ],
+        [
+          "拉普兰德",
+          2,
+          1,
+          [
+            "叙拉古"
+          ]
+        ]
       ],
       "steps": [
-        { "action": "upgrade", "after_upgrade_cost": 13 },
-        { "action": "strategy_skill", "cost": 1, "gained_oper": "旅骨", "after_cost": 1, "after_ready": true },
+        {
+          "action": "upgrade",
+          "after_upgrade_cost": 13
+        },
+        {
+          "action": "strategy_skill",
+          "cost": 1,
+          "gained_oper": "旅骨",
+          "after_cost": 1,
+          "after_ready": true
+        },
         {
           "action": "reward_pick",
           "slot": 0,
           "reward_shop": [
-            ["克莱门莎", 0, 6, ["阿戈尔"]],
-            ["遥", 0, 6, ["聚合", "协防干员"]],
-            ["酒神", 0, 6, ["维多利亚"]]
+            [
+              "克莱门莎",
+              0,
+              6,
+              [
+                "阿戈尔"
+              ]
+            ],
+            [
+              "遥",
+              0,
+              6,
+              [
+                "聚合",
+                "协防干员"
+              ]
+            ],
+            [
+              "酒神",
+              0,
+              6,
+              [
+                "维多利亚"
+              ]
+            ]
           ]
         },
         {
           "action": "reward_pick",
           "slot": 0,
           "reward_shop": [
-            ["克莱门莎", 0, 6, ["阿戈尔"]],
-            ["遥", 0, 6, ["聚合", "协防干员"]],
-            ["酒神", 0, 6, ["维多利亚"]]
+            [
+              "克莱门莎",
+              0,
+              6,
+              [
+                "阿戈尔"
+              ]
+            ],
+            [
+              "遥",
+              0,
+              6,
+              [
+                "聚合",
+                "协防干员"
+              ]
+            ],
+            [
+              "酒神",
+              0,
+              6,
+              [
+                "维多利亚"
+              ]
+            ]
           ]
         },
         "done"
@@ -495,63 +1821,304 @@
       "maxed": false,
       "upgrade_cost": 12,
       "equip_count": 0,
-      "active_pacts": { "伊比利亚": 91, "聚合": 43, "灵巧": 35 },
-      "strategy_skill": { "ready": true, "cost": 1 },
+      "active_pacts": {
+        "伊比利亚": 91,
+        "聚合": 43,
+        "灵巧": 35
+      },
+      "strategy_skill": {
+        "ready": true,
+        "cost": 1
+      },
       "shop": [
-        { "name": "不退者之盾", "cost": 2, "tier": 4, "is_oper": false },
-        ["蓝毒", 3, 2, ["伊比利亚"]],
-        ["锡人", 3, 2, ["投资人"]],
-        ["蓝毒", 3, 2, ["伊比利亚"]],
-        ["拉普兰德", 2, 1, ["叙拉古"]]
+        {
+          "name": "不退者之盾",
+          "cost": 2,
+          "tier": 4,
+          "is_oper": false
+        },
+        [
+          "蓝毒",
+          3,
+          2,
+          [
+            "伊比利亚"
+          ]
+        ],
+        [
+          "锡人",
+          3,
+          2,
+          [
+            "投资人"
+          ]
+        ],
+        [
+          "蓝毒",
+          3,
+          2,
+          [
+            "伊比利亚"
+          ]
+        ],
+        [
+          "拉普兰德",
+          2,
+          1,
+          [
+            "叙拉古"
+          ]
+        ]
       ],
       "steps": [
         {
           "action": "refresh",
           "refresh_cost": 1,
           "new_shop": [
-            { "name": "阿戈尔重刃", "cost": 2, "tier": 3, "is_oper": false },
-            ["矩", 3, 2, ["炎"]],
-            ["夜莺", 3, 4, ["聚合", "协防干员"]],
-            ["斥罪", 3, 4, ["叙拉古", "不屈"]],
-            ["斯卡蒂", 3, 3, ["阿戈尔", "突袭"]],
-            ["寒檀", 3, 4, ["迅捷", "远见"]]
+            {
+              "name": "阿戈尔重刃",
+              "cost": 2,
+              "tier": 3,
+              "is_oper": false
+            },
+            [
+              "矩",
+              3,
+              2,
+              [
+                "炎"
+              ]
+            ],
+            [
+              "夜莺",
+              3,
+              4,
+              [
+                "聚合",
+                "协防干员"
+              ]
+            ],
+            [
+              "斥罪",
+              3,
+              4,
+              [
+                "叙拉古",
+                "不屈"
+              ]
+            ],
+            [
+              "斯卡蒂",
+              3,
+              3,
+              [
+                "阿戈尔",
+                "突袭"
+              ]
+            ],
+            [
+              "寒檀",
+              3,
+              4,
+              [
+                "迅捷",
+                "远见"
+              ]
+            ]
           ]
         },
-        { "action": "strategy_skill", "cost": 1, "gained_oper": "引星棘刺", "after_cost": 1, "after_ready": true },
+        {
+          "action": "strategy_skill",
+          "cost": 1,
+          "gained_oper": "引星棘刺",
+          "after_cost": 1,
+          "after_ready": true
+        },
         {
           "action": "reward_pick",
           "slot": 0,
           "reward_shop": [
-            ["引星棘刺", 0, 6, ["伊比利亚", "迅捷"]],
-            ["浊心斯卡蒂", 0, 6, ["阿戈尔", "聚合"]],
-            ["妮芙", 0, 6, ["迅捷", "远见"]]
+            [
+              "引星棘刺",
+              0,
+              6,
+              [
+                "伊比利亚",
+                "迅捷"
+              ]
+            ],
+            [
+              "浊心斯卡蒂",
+              0,
+              6,
+              [
+                "阿戈尔",
+                "聚合"
+              ]
+            ],
+            [
+              "妮芙",
+              0,
+              6,
+              [
+                "迅捷",
+                "远见"
+              ]
+            ]
           ]
         },
         {
           "action": "refresh",
           "refresh_cost": 1,
           "new_shop": [
-            { "name": "博士投影", "cost": 5, "tier": 5, "is_oper": false },
-            ["山", 3, 4, ["投资人"]],
-            ["寒檀", 3, 4, ["迅捷", "远见"]],
-            ["W", 3, 4, ["突袭"]],
-            ["涤火杰西卡", 4, 4, ["维多利亚", "坚守"]],
-            ["水月", 3, 3, ["阿戈尔", "灵巧"]]
+            {
+              "name": "博士投影",
+              "cost": 5,
+              "tier": 5,
+              "is_oper": false
+            },
+            [
+              "山",
+              3,
+              4,
+              [
+                "投资人"
+              ]
+            ],
+            [
+              "寒檀",
+              3,
+              4,
+              [
+                "迅捷",
+                "远见"
+              ]
+            ],
+            [
+              "W",
+              3,
+              4,
+              [
+                "突袭"
+              ]
+            ],
+            [
+              "涤火杰西卡",
+              4,
+              4,
+              [
+                "维多利亚",
+                "坚守"
+              ]
+            ],
+            [
+              "水月",
+              3,
+              3,
+              [
+                "阿戈尔",
+                "灵巧"
+              ]
+            ]
           ]
         },
         "done"
       ],
       "final_board": [
-        { "oper": "温蒂", "tile": [1, 3], "tier": 4, "elite": false, "dir": "right", "equips": [] },
-        { "oper": "流明", "tile": [1, 4], "tier": 4, "elite": false, "dir": "right", "equips": [] },
-        { "oper": "褐果", "tile": [1, 5], "tier": 1, "elite": true, "dir": "right", "equips": [] },
-        { "oper": "遥", "tile": [2, 2], "tier": 6, "elite": false, "dir": "right", "equips": [] },
-        { "oper": "归溟幽灵鲨", "tile": [2, 3], "tier": 4, "elite": false, "dir": "right", "equips": [] },
-        { "oper": "旅骨", "tile": [2, 4], "tier": 3, "elite": true, "dir": "right", "equips": [] },
-        { "oper": "云迹", "tile": [2, 5], "tier": 3, "elite": false, "dir": "right", "equips": [] },
-        { "oper": "深靛", "tile": [2, 6], "tier": 2, "elite": true, "dir": "right", "equips": [] }
+        {
+          "oper": "温蒂",
+          "tile": [
+            1,
+            3
+          ],
+          "tier": 4,
+          "elite": false,
+          "dir": "right",
+          "equips": []
+        },
+        {
+          "oper": "流明",
+          "tile": [
+            1,
+            4
+          ],
+          "tier": 4,
+          "elite": false,
+          "dir": "right",
+          "equips": []
+        },
+        {
+          "oper": "褐果",
+          "tile": [
+            1,
+            5
+          ],
+          "tier": 1,
+          "elite": true,
+          "dir": "right",
+          "equips": []
+        },
+        {
+          "oper": "遥",
+          "tile": [
+            2,
+            2
+          ],
+          "tier": 6,
+          "elite": false,
+          "dir": "right",
+          "equips": []
+        },
+        {
+          "oper": "归溟幽灵鲨",
+          "tile": [
+            2,
+            3
+          ],
+          "tier": 4,
+          "elite": false,
+          "dir": "right",
+          "equips": []
+        },
+        {
+          "oper": "旅骨",
+          "tile": [
+            2,
+            4
+          ],
+          "tier": 3,
+          "elite": true,
+          "dir": "right",
+          "equips": []
+        },
+        {
+          "oper": "云迹",
+          "tile": [
+            2,
+            5
+          ],
+          "tier": 3,
+          "elite": false,
+          "dir": "right",
+          "equips": []
+        },
+        {
+          "oper": "深靛",
+          "tile": [
+            2,
+            6
+          ],
+          "tier": 2,
+          "elite": true,
+          "dir": "right",
+          "equips": []
+        }
       ],
-      "bench": ["引星棘刺", "海沫", "蓝毒"],
+      "bench": [
+        "引星棘刺",
+        "海沫",
+        "蓝毒"
+      ],
       "round_won": true,
       "hp_delta": 0
     },
@@ -562,15 +2129,66 @@
       "maxed": false,
       "upgrade_cost": 11,
       "equip_count": 0,
-      "active_pacts": { "伊比利亚": 129, "聚合": 59, "灵巧": 52, "迅捷": 38 },
-      "strategy_skill": { "ready": true, "cost": 1 },
+      "active_pacts": {
+        "伊比利亚": 129,
+        "聚合": 59,
+        "灵巧": 52,
+        "迅捷": 38
+      },
+      "strategy_skill": {
+        "ready": true,
+        "cost": 1
+      },
       "shop": [
-        { "name": "奥术法阵", "cost": 1, "tier": 3, "is_oper": false },
-        ["塞雷娅", 4, 5, ["坚守", "协防干员"]],
-        ["华法琳", 3, 4, ["灵巧", "聚合"]],
-        ["Mon3tr", 4, 5, ["协防干员"]],
-        ["慕斯", 2, 1, ["维多利亚"]],
-        ["忍冬", 3, 3, ["叙拉古", "迅捷"]]
+        {
+          "name": "奥术法阵",
+          "cost": 1,
+          "tier": 3,
+          "is_oper": false
+        },
+        [
+          "塞雷娅",
+          4,
+          5,
+          [
+            "坚守",
+            "协防干员"
+          ]
+        ],
+        [
+          "华法琳",
+          3,
+          4,
+          [
+            "灵巧",
+            "聚合"
+          ]
+        ],
+        [
+          "Mon3tr",
+          4,
+          5,
+          [
+            "协防干员"
+          ]
+        ],
+        [
+          "慕斯",
+          2,
+          1,
+          [
+            "维多利亚"
+          ]
+        ],
+        [
+          "忍冬",
+          3,
+          3,
+          [
+            "叙拉古",
+            "迅捷"
+          ]
+        ]
       ],
       "steps": [
         "buy:0",
@@ -578,21 +2196,89 @@
           "action": "refresh",
           "refresh_cost": 1,
           "new_shop": [
-            { "name": "博士投影", "cost": 5, "tier": 5, "is_oper": false },
-            ["水灯心", 3, 2, ["维多利亚", "独行"]],
-            ["青枳", 3, 3, ["坚守", "迅捷"]],
-            ["忍冬", 3, 3, ["叙拉古", "迅捷"]],
-            ["白铁", 3, 4, ["维多利亚", "助力"]],
-            ["棘刺", 4, 5, ["伊比利亚", "奥术"]]
+            {
+              "name": "博士投影",
+              "cost": 5,
+              "tier": 5,
+              "is_oper": false
+            },
+            [
+              "水灯心",
+              3,
+              2,
+              [
+                "维多利亚",
+                "独行"
+              ]
+            ],
+            [
+              "青枳",
+              3,
+              3,
+              [
+                "坚守",
+                "迅捷"
+              ]
+            ],
+            [
+              "忍冬",
+              3,
+              3,
+              [
+                "叙拉古",
+                "迅捷"
+              ]
+            ],
+            [
+              "白铁",
+              3,
+              4,
+              [
+                "维多利亚",
+                "助力"
+              ]
+            ],
+            [
+              "棘刺",
+              4,
+              5,
+              [
+                "伊比利亚",
+                "奥术"
+              ]
+            ]
           ]
         },
         {
           "action": "reward_pick",
           "slot": 0,
           "reward_shop": [
-            ["妮芙", 0, 6, ["迅捷", "远见"]],
-            ["帕拉斯", 0, 6, ["灵巧", "助力"]],
-            ["荒芜拉普兰德", 0, 6, ["叙拉古"]]
+            [
+              "妮芙",
+              0,
+              6,
+              [
+                "迅捷",
+                "远见"
+              ]
+            ],
+            [
+              "帕拉斯",
+              0,
+              6,
+              [
+                "灵巧",
+                "助力"
+              ]
+            ],
+            [
+              "荒芜拉普兰德",
+              0,
+              6,
+              [
+                "叙拉古"
+              ]
+            ]
           ]
         },
         "buy:0",
@@ -600,12 +2286,55 @@
           "action": "refresh",
           "refresh_cost": 1,
           "new_shop": [
-            { "name": "驱逐者警棍", "cost": 2, "tier": 4, "is_oper": false },
-            ["奥斯塔", 3, 2, ["叙拉古", "绝技"]],
-            ["慕斯", 2, 1, ["维多利亚"]],
-            ["黍", 4, 5, ["炎", "远见"]],
-            ["棘刺", 4, 5, ["伊比利亚", "奥术"]],
-            ["溯光星源", 4, 5, ["奥术"]]
+            {
+              "name": "驱逐者警棍",
+              "cost": 2,
+              "tier": 4,
+              "is_oper": false
+            },
+            [
+              "奥斯塔",
+              3,
+              2,
+              [
+                "叙拉古",
+                "绝技"
+              ]
+            ],
+            [
+              "慕斯",
+              2,
+              1,
+              [
+                "维多利亚"
+              ]
+            ],
+            [
+              "黍",
+              4,
+              5,
+              [
+                "炎",
+                "远见"
+              ]
+            ],
+            [
+              "棘刺",
+              4,
+              5,
+              [
+                "伊比利亚",
+                "奥术"
+              ]
+            ],
+            [
+              "溯光星源",
+              4,
+              5,
+              [
+                "奥术"
+              ]
+            ]
           ]
         },
         "done"
@@ -620,15 +2349,66 @@
       "maxed": false,
       "upgrade_cost": 10,
       "equip_count": 0,
-      "active_pacts": { "伊比利亚": 182, "聚合": 75, "灵巧": 69, "迅捷": 54 },
-      "strategy_skill": { "ready": true, "cost": 1 },
+      "active_pacts": {
+        "伊比利亚": 182,
+        "聚合": 75,
+        "灵巧": 69,
+        "迅捷": 54
+      },
+      "strategy_skill": {
+        "ready": true,
+        "cost": 1
+      },
       "shop": [
-        { "name": "驱逐者警棍", "cost": 2, "tier": 4, "is_oper": false },
-        ["奥斯塔", 3, 2, ["叙拉古", "绝技"]],
-        ["慕斯", 2, 1, ["维多利亚"]],
-        ["黍", 4, 5, ["炎", "远见"]],
-        ["棘刺", 4, 5, ["伊比利亚", "奥术"]],
-        ["溯光星源", 4, 5, ["奥术"]]
+        {
+          "name": "驱逐者警棍",
+          "cost": 2,
+          "tier": 4,
+          "is_oper": false
+        },
+        [
+          "奥斯塔",
+          3,
+          2,
+          [
+            "叙拉古",
+            "绝技"
+          ]
+        ],
+        [
+          "慕斯",
+          2,
+          1,
+          [
+            "维多利亚"
+          ]
+        ],
+        [
+          "黍",
+          4,
+          5,
+          [
+            "炎",
+            "远见"
+          ]
+        ],
+        [
+          "棘刺",
+          4,
+          5,
+          [
+            "伊比利亚",
+            "奥术"
+          ]
+        ],
+        [
+          "溯光星源",
+          4,
+          5,
+          [
+            "奥术"
+          ]
+        ]
       ],
       "steps": [
         "buy:0",
@@ -636,12 +2416,55 @@
           "action": "refresh",
           "refresh_cost": 1,
           "new_shop": [
-            { "name": "寻呼模块", "cost": 4, "tier": 4, "is_oper": false },
-            ["海沫", 3, 2, ["伊比利亚", "不屈"]],
-            ["伺夜", 3, 2, ["叙拉古", "绝技"]],
-            ["卡达", 2, 1, ["奥术"]],
-            ["奥斯塔", 3, 2, ["叙拉古", "绝技"]],
-            ["卡达", 2, 1, ["奥术"]]
+            {
+              "name": "寻呼模块",
+              "cost": 4,
+              "tier": 4,
+              "is_oper": false
+            },
+            [
+              "海沫",
+              3,
+              2,
+              [
+                "伊比利亚",
+                "不屈"
+              ]
+            ],
+            [
+              "伺夜",
+              3,
+              2,
+              [
+                "叙拉古",
+                "绝技"
+              ]
+            ],
+            [
+              "卡达",
+              2,
+              1,
+              [
+                "奥术"
+              ]
+            ],
+            [
+              "奥斯塔",
+              3,
+              2,
+              [
+                "叙拉古",
+                "绝技"
+              ]
+            ],
+            [
+              "卡达",
+              2,
+              1,
+              [
+                "奥术"
+              ]
+            ]
           ]
         },
         "buy:0",
@@ -649,12 +2472,56 @@
           "action": "refresh",
           "refresh_cost": 1,
           "new_shop": [
-            { "name": "见钱眼开玩偶", "cost": 1, "tier": 2, "is_oper": false },
-            ["海沫", 3, 2, ["伊比利亚", "不屈"]],
-            ["安洁莉娜", 3, 4, ["叙拉古", "奥术"]],
-            ["斯卡蒂", 3, 3, ["阿戈尔", "突袭"]],
-            ["深靛", 2, 2, ["伊比利亚"]],
-            ["青枳", 3, 3, ["坚守", "迅捷"]]
+            {
+              "name": "见钱眼开玩偶",
+              "cost": 1,
+              "tier": 2,
+              "is_oper": false
+            },
+            [
+              "海沫",
+              3,
+              2,
+              [
+                "伊比利亚",
+                "不屈"
+              ]
+            ],
+            [
+              "安洁莉娜",
+              3,
+              4,
+              [
+                "叙拉古",
+                "奥术"
+              ]
+            ],
+            [
+              "斯卡蒂",
+              3,
+              3,
+              [
+                "阿戈尔",
+                "突袭"
+              ]
+            ],
+            [
+              "深靛",
+              2,
+              2,
+              [
+                "伊比利亚"
+              ]
+            ],
+            [
+              "青枳",
+              3,
+              3,
+              [
+                "坚守",
+                "迅捷"
+              ]
+            ]
           ]
         },
         "buy:0",
@@ -662,24 +2529,108 @@
           "action": "refresh",
           "refresh_cost": 1,
           "new_shop": [
-            { "name": "谢拉格不融冰", "cost": 2, "tier": 4, "is_oper": false },
-            ["褐果", 2, 1, ["聚合"]],
-            ["蓝毒", 3, 2, ["伊比利亚"]],
-            ["铃兰", 3, 4, ["叙拉古"]],
-            ["慕斯", 2, 1, ["维多利亚"]],
-            ["水灯心", 3, 2, ["维多利亚", "独行"]]
+            {
+              "name": "谢拉格不融冰",
+              "cost": 2,
+              "tier": 4,
+              "is_oper": false
+            },
+            [
+              "褐果",
+              2,
+              1,
+              [
+                "聚合"
+              ]
+            ],
+            [
+              "蓝毒",
+              3,
+              2,
+              [
+                "伊比利亚"
+              ]
+            ],
+            [
+              "铃兰",
+              3,
+              4,
+              [
+                "叙拉古"
+              ]
+            ],
+            [
+              "慕斯",
+              2,
+              1,
+              [
+                "维多利亚"
+              ]
+            ],
+            [
+              "水灯心",
+              3,
+              2,
+              [
+                "维多利亚",
+                "独行"
+              ]
+            ]
           ]
         },
         {
           "action": "refresh",
           "refresh_cost": 1,
           "new_shop": [
-            { "name": "定期存折", "cost": 2, "tier": 3, "is_oper": false },
-            ["乌尔比安", 4, 5, ["阿戈尔"]],
-            ["伺夜", 3, 2, ["叙拉古", "绝技"]],
-            ["Miss.Christine", 3, 2, ["维多利亚", "绝技"]],
-            ["涤火杰西卡", 4, 4, ["维多利亚", "坚守"]],
-            ["深靛", 2, 2, ["伊比利亚"]]
+            {
+              "name": "定期存折",
+              "cost": 2,
+              "tier": 3,
+              "is_oper": false
+            },
+            [
+              "乌尔比安",
+              4,
+              5,
+              [
+                "阿戈尔"
+              ]
+            ],
+            [
+              "伺夜",
+              3,
+              2,
+              [
+                "叙拉古",
+                "绝技"
+              ]
+            ],
+            [
+              "Miss.Christine",
+              3,
+              2,
+              [
+                "维多利亚",
+                "绝技"
+              ]
+            ],
+            [
+              "涤火杰西卡",
+              4,
+              4,
+              [
+                "维多利亚",
+                "坚守"
+              ]
+            ],
+            [
+              "深靛",
+              2,
+              2,
+              [
+                "伊比利亚"
+              ]
+            ]
           ]
         },
         "done"
@@ -694,15 +2645,67 @@
       "maxed": false,
       "upgrade_cost": 9,
       "equip_count": 0,
-      "active_pacts": { "伊比利亚": 231, "聚合": 91, "灵巧": 88, "迅捷": 84 },
-      "strategy_skill": { "ready": true, "cost": 1 },
+      "active_pacts": {
+        "伊比利亚": 231,
+        "聚合": 91,
+        "灵巧": 88,
+        "迅捷": 84
+      },
+      "strategy_skill": {
+        "ready": true,
+        "cost": 1
+      },
       "shop": [
-        { "name": "一次性促销券", "cost": 2, "tier": 4, "is_oper": false },
-        ["空弦", 3, 3, ["精准", "远见"]],
-        ["水灯心", 3, 2, ["维多利亚", "独行"]],
-        ["棘刺", 4, 5, ["伊比利亚", "奥术"]],
-        ["蓝毒", 3, 2, ["伊比利亚"]],
-        ["归溟幽灵鲨", 3, 4, ["阿戈尔", "不屈"]]
+        {
+          "name": "一次性促销券",
+          "cost": 2,
+          "tier": 4,
+          "is_oper": false
+        },
+        [
+          "空弦",
+          3,
+          3,
+          [
+            "精准",
+            "远见"
+          ]
+        ],
+        [
+          "水灯心",
+          3,
+          2,
+          [
+            "维多利亚",
+            "独行"
+          ]
+        ],
+        [
+          "棘刺",
+          4,
+          5,
+          [
+            "伊比利亚",
+            "奥术"
+          ]
+        ],
+        [
+          "蓝毒",
+          3,
+          2,
+          [
+            "伊比利亚"
+          ]
+        ],
+        [
+          "归溟幽灵鲨",
+          3,
+          4,
+          [
+            "阿戈尔",
+            "不屈"
+          ]
+        ]
       ],
       "steps": [
         "buy:0",
@@ -710,45 +2713,190 @@
           "action": "reward_pick",
           "slot": 0,
           "reward_shop": [
-            { "name": "博士投影", "cost": 0, "tier": 5, "is_oper": false },
-            { "name": "博士投影", "cost": 0, "tier": 5, "is_oper": false },
-            { "name": "伪装服", "cost": 0, "tier": 4, "is_oper": false }
+            {
+              "name": "博士投影",
+              "cost": 0,
+              "tier": 5,
+              "is_oper": false
+            },
+            {
+              "name": "博士投影",
+              "cost": 0,
+              "tier": 5,
+              "is_oper": false
+            },
+            {
+              "name": "伪装服",
+              "cost": 0,
+              "tier": 4,
+              "is_oper": false
+            }
           ]
         },
         {
           "action": "refresh",
           "refresh_cost": 1,
           "new_shop": [
-            { "name": "精打细算玩偶", "cost": 3, "tier": 2, "is_oper": false },
-            ["旅骨", 3, 3, ["伊比利亚", "精准"]],
-            ["安洁莉娜", 3, 4, ["叙拉古", "奥术"]],
-            ["温蒂", 3, 4, ["伊比利亚", "灵巧"]],
-            ["空弦", 3, 3, ["精准", "远见"]],
-            ["温蒂", 3, 4, ["伊比利亚", "灵巧"]]
+            {
+              "name": "精打细算玩偶",
+              "cost": 3,
+              "tier": 2,
+              "is_oper": false
+            },
+            [
+              "旅骨",
+              3,
+              3,
+              [
+                "伊比利亚",
+                "精准"
+              ]
+            ],
+            [
+              "安洁莉娜",
+              3,
+              4,
+              [
+                "叙拉古",
+                "奥术"
+              ]
+            ],
+            [
+              "温蒂",
+              3,
+              4,
+              [
+                "伊比利亚",
+                "灵巧"
+              ]
+            ],
+            [
+              "空弦",
+              3,
+              3,
+              [
+                "精准",
+                "远见"
+              ]
+            ],
+            [
+              "温蒂",
+              3,
+              4,
+              [
+                "伊比利亚",
+                "灵巧"
+              ]
+            ]
           ]
         },
         {
           "action": "refresh",
           "refresh_cost": 1,
           "new_shop": [
-            { "name": "卡西米尔竞技旗", "cost": 2, "tier": 4, "is_oper": false },
-            ["白铁", 3, 4, ["维多利亚", "助力"]],
-            ["可露希尔", 4, 5, ["投资人"]],
-            ["深巡", 3, 3, ["阿戈尔", "坚守"]],
-            ["伺夜", 3, 2, ["叙拉古", "绝技"]],
-            ["可露希尔", 4, 5, ["投资人"]]
+            {
+              "name": "卡西米尔竞技旗",
+              "cost": 2,
+              "tier": 4,
+              "is_oper": false
+            },
+            [
+              "白铁",
+              3,
+              4,
+              [
+                "维多利亚",
+                "助力"
+              ]
+            ],
+            [
+              "可露希尔",
+              4,
+              5,
+              [
+                "投资人"
+              ]
+            ],
+            [
+              "深巡",
+              3,
+              3,
+              [
+                "阿戈尔",
+                "坚守"
+              ]
+            ],
+            [
+              "伺夜",
+              3,
+              2,
+              [
+                "叙拉古",
+                "绝技"
+              ]
+            ],
+            [
+              "可露希尔",
+              4,
+              5,
+              [
+                "投资人"
+              ]
+            ]
           ]
         },
         {
           "action": "refresh",
           "refresh_cost": 1,
           "new_shop": [
-            { "name": "多功能补剂", "cost": 2, "tier": 3, "is_oper": false },
-            ["可露希尔", 4, 5, ["投资人"]],
-            ["吉星", 3, 3, ["迅捷"]],
-            ["拜松", 2, 1, ["炎"]],
-            ["黍", 4, 5, ["炎", "远见"]],
-            ["深巡", 3, 3, ["阿戈尔", "坚守"]]
+            {
+              "name": "多功能补剂",
+              "cost": 2,
+              "tier": 3,
+              "is_oper": false
+            },
+            [
+              "可露希尔",
+              4,
+              5,
+              [
+                "投资人"
+              ]
+            ],
+            [
+              "吉星",
+              3,
+              3,
+              [
+                "迅捷"
+              ]
+            ],
+            [
+              "拜松",
+              2,
+              1,
+              [
+                "炎"
+              ]
+            ],
+            [
+              "黍",
+              4,
+              5,
+              [
+                "炎",
+                "远见"
+              ]
+            ],
+            [
+              "深巡",
+              3,
+              3,
+              [
+                "阿戈尔",
+                "坚守"
+              ]
+            ]
           ]
         },
         "buy:0",
@@ -756,51 +2904,269 @@
           "action": "refresh",
           "refresh_cost": 1,
           "new_shop": [
-            { "name": "谢拉格不融冰", "cost": 2, "tier": 4, "is_oper": false },
-            ["青枳", 3, 3, ["坚守", "迅捷"]],
-            ["仇白", 3, 4, ["炎", "灵巧"]],
-            ["Mon3tr", 4, 5, ["协防干员"]],
-            ["海沫", 3, 2, ["伊比利亚", "不屈"]],
-            ["云迹", 3, 3, ["灵巧", "奇迹"]]
+            {
+              "name": "谢拉格不融冰",
+              "cost": 2,
+              "tier": 4,
+              "is_oper": false
+            },
+            [
+              "青枳",
+              3,
+              3,
+              [
+                "坚守",
+                "迅捷"
+              ]
+            ],
+            [
+              "仇白",
+              3,
+              4,
+              [
+                "炎",
+                "灵巧"
+              ]
+            ],
+            [
+              "Mon3tr",
+              4,
+              5,
+              [
+                "协防干员"
+              ]
+            ],
+            [
+              "海沫",
+              3,
+              2,
+              [
+                "伊比利亚",
+                "不屈"
+              ]
+            ],
+            [
+              "云迹",
+              3,
+              3,
+              [
+                "灵巧",
+                "奇迹"
+              ]
+            ]
           ]
         },
         {
           "action": "refresh",
           "refresh_cost": 1,
           "new_shop": [
-            { "name": "炎国短刀", "cost": 2, "tier": 3, "is_oper": false },
-            ["白铁", 3, 4, ["维多利亚", "助力"]],
-            ["安洁莉娜", 3, 4, ["叙拉古", "奥术"]],
-            ["夜莺", 3, 4, ["聚合", "协防干员"]],
-            ["深靛", 2, 2, ["伊比利亚"]],
-            ["褐果", 2, 1, ["聚合"]]
+            {
+              "name": "炎国短刀",
+              "cost": 2,
+              "tier": 3,
+              "is_oper": false
+            },
+            [
+              "白铁",
+              3,
+              4,
+              [
+                "维多利亚",
+                "助力"
+              ]
+            ],
+            [
+              "安洁莉娜",
+              3,
+              4,
+              [
+                "叙拉古",
+                "奥术"
+              ]
+            ],
+            [
+              "夜莺",
+              3,
+              4,
+              [
+                "聚合",
+                "协防干员"
+              ]
+            ],
+            [
+              "深靛",
+              2,
+              2,
+              [
+                "伊比利亚"
+              ]
+            ],
+            [
+              "褐果",
+              2,
+              1,
+              [
+                "聚合"
+              ]
+            ]
           ]
         },
         {
           "action": "refresh",
           "refresh_cost": 1,
           "new_shop": [
-            { "name": "投机骰子", "cost": 2, "tier": 4, "is_oper": false },
-            ["深巡", 3, 3, ["阿戈尔", "坚守"]],
-            ["Miss.Christine", 3, 2, ["维多利亚", "绝技"]],
-            ["霜叶", 2, 1, ["灵巧"]],
-            ["山", 3, 4, ["投资人"]],
-            ["水灯心", 3, 2, ["维多利亚", "独行"]]
+            {
+              "name": "投机骰子",
+              "cost": 2,
+              "tier": 4,
+              "is_oper": false
+            },
+            [
+              "深巡",
+              3,
+              3,
+              [
+                "阿戈尔",
+                "坚守"
+              ]
+            ],
+            [
+              "Miss.Christine",
+              3,
+              2,
+              [
+                "维多利亚",
+                "绝技"
+              ]
+            ],
+            [
+              "霜叶",
+              2,
+              1,
+              [
+                "灵巧"
+              ]
+            ],
+            [
+              "山",
+              3,
+              4,
+              [
+                "投资人"
+              ]
+            ],
+            [
+              "水灯心",
+              3,
+              2,
+              [
+                "维多利亚",
+                "独行"
+              ]
+            ]
           ]
         },
         "done"
       ],
       "final_board": [
-        { "oper": "霍尔海雅", "tile": [1, 2], "tier": 4, "elite": false, "dir": "right", "equips": [] },
-        { "oper": "引星棘刺", "tile": [1, 3], "tier": 6, "elite": false, "dir": "right", "equips": ["奥术法阵"] },
-        { "oper": "温蒂", "tile": [1, 4], "tier": 4, "elite": false, "dir": "right", "equips": [] },
-        { "oper": "深靛", "tile": [1, 5], "tier": 2, "elite": true, "dir": "right", "equips": [] },
-        { "oper": "妮芙", "tile": [2, 2], "tier": 6, "elite": false, "dir": "right", "equips": ["驱逐者警棍"] },
-        { "oper": "遥", "tile": [2, 3], "tier": 6, "elite": false, "dir": "right", "equips": [] },
-        { "oper": "旅骨", "tile": [2, 4], "tier": 3, "elite": true, "dir": "right", "equips": [] },
-        { "oper": "流明", "tile": [2, 5], "tier": 4, "elite": false, "dir": "right", "equips": [] }
+        {
+          "oper": "霍尔海雅",
+          "tile": [
+            1,
+            2
+          ],
+          "tier": 4,
+          "elite": false,
+          "dir": "right",
+          "equips": []
+        },
+        {
+          "oper": "引星棘刺",
+          "tile": [
+            1,
+            3
+          ],
+          "tier": 6,
+          "elite": false,
+          "dir": "right",
+          "equips": [
+            "奥术法阵"
+          ]
+        },
+        {
+          "oper": "温蒂",
+          "tile": [
+            1,
+            4
+          ],
+          "tier": 4,
+          "elite": false,
+          "dir": "right",
+          "equips": []
+        },
+        {
+          "oper": "深靛",
+          "tile": [
+            1,
+            5
+          ],
+          "tier": 2,
+          "elite": true,
+          "dir": "right",
+          "equips": []
+        },
+        {
+          "oper": "妮芙",
+          "tile": [
+            2,
+            2
+          ],
+          "tier": 6,
+          "elite": false,
+          "dir": "right",
+          "equips": [
+            "驱逐者警棍"
+          ]
+        },
+        {
+          "oper": "遥",
+          "tile": [
+            2,
+            3
+          ],
+          "tier": 6,
+          "elite": false,
+          "dir": "right",
+          "equips": []
+        },
+        {
+          "oper": "旅骨",
+          "tile": [
+            2,
+            4
+          ],
+          "tier": 3,
+          "elite": true,
+          "dir": "right",
+          "equips": []
+        },
+        {
+          "oper": "流明",
+          "tile": [
+            2,
+            5
+          ],
+          "tier": 4,
+          "elite": false,
+          "dir": "right",
+          "equips": []
+        }
       ],
-      "bench": ["青枳", "瑰盐", "妮芙"],
+      "bench": [
+        "青枳",
+        "瑰盐",
+        "妮芙"
+      ],
       "round_won": true,
       "hp_delta": 0
     }
