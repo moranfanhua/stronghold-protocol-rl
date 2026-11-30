@@ -11,6 +11,7 @@ from typing import Any
 
 from weishu_train.config import AppConfig
 from weishu_train.data.battle_data import BattleDataCatalog
+from weishu_train.data.operator_pacts import enrich_prep_state, load_operator_pacts
 from weishu_train.features.encoder import FeatureEncoder
 from weishu_train.policies.base import BasePolicy
 from weishu_train.policies.linear_policy import LinearPolicy
@@ -47,6 +48,7 @@ class PolicyServerState:
     def __init__(self, cfg: AppConfig) -> None:
         self.cfg = cfg
         self.catalog = BattleDataCatalog.from_maa_root(cfg.maa_root)
+        self.operator_pacts = load_operator_pacts()
         self.encoder = FeatureEncoder(self.catalog)
         self.dataset = EpisodeDataset(cfg.data_dir, reward_cfg=cfg.reward)
         self.policy: BasePolicy = build_policy(cfg, self.encoder)
@@ -94,11 +96,13 @@ class PolicyServerState:
         return {"ok": True, "episode_id": ep_id, "policy_name": buf.policy_name}
 
     def handle_act_prep(self, payload: dict[str, Any]) -> dict[str, Any]:
-        state = PrepState.from_dict(payload)
+        state = enrich_prep_state(PrepState.from_dict(payload), self.operator_pacts)
         with self._lock:
             policy = self.policy
             buf = self._get_or_create_episode(state.worker_id, state.episode_id, state.strategy)
             state.episode_id = buf.episode_id
+            if state.hp >= 0:
+                buf.last_hp = state.hp
             if state.opening_bans.is_empty() and buf.opening_bans:
                 state.opening_bans = OpeningBans.from_dict(buf.opening_bans)
             elif not state.opening_bans.is_empty() and not buf.opening_bans:
@@ -157,10 +161,12 @@ class PolicyServerState:
         kind = str(payload.get("kind", "prep"))
         state_raw = payload.get("state", {})
         if kind == "prep":
-            state = PrepState.from_dict(state_raw)
+            state = enrich_prep_state(PrepState.from_dict(state_raw), self.operator_pacts)
             action_id = str(payload.get("action", "done"))
             with self._lock:
                 buf = self._get_or_create_episode(state.worker_id, state.episode_id, state.strategy)
+                if state.hp >= 0:
+                    buf.last_hp = state.hp
                 if state.opening_bans.is_empty() and buf.opening_bans:
                     state.opening_bans = OpeningBans.from_dict(buf.opening_bans)
                 elif not state.opening_bans.is_empty() and not buf.opening_bans:
@@ -203,9 +209,17 @@ class PolicyServerState:
     def handle_feedback_round(self, payload: dict[str, Any]) -> dict[str, Any]:
         worker_id = str(payload.get("worker_id", "maa-0"))
         episode_id = str(payload.get("episode_id", ""))
+        fb = dict(payload)
         with self._lock:
             buf = self._get_or_create_episode(worker_id, episode_id)
-            buf.round_feedbacks.append(dict(payload))
+            cur_hp = int(fb.get("hp", -1)) if fb.get("hp") is not None else -1
+            if cur_hp >= 0:
+                if "hp_delta" not in fb and buf.last_hp >= 0:
+                    fb["hp_delta"] = cur_hp - buf.last_hp
+                if "round_won" not in fb and "hp_delta" in fb:
+                    fb["round_won"] = int(fb["hp_delta"]) >= 0
+                buf.last_hp = cur_hp
+            buf.round_feedbacks.append(fb)
             eid = buf.episode_id
         return {"ok": True, "episode_id": eid, "rounds_logged": len(buf.round_feedbacks)}
 

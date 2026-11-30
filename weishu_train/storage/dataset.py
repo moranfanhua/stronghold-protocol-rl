@@ -26,6 +26,7 @@ class EpisodeBuffer:
     target: int = 3
     policy_name: str = "rule"
     opening_bans: dict[str, Any] = field(default_factory=dict)
+    last_hp: int = -1
     started_at: float = field(default_factory=time.time)
     prep_transitions: list[dict[str, Any]] = field(default_factory=list)
     deploy_transitions: list[dict[str, Any]] = field(default_factory=list)
