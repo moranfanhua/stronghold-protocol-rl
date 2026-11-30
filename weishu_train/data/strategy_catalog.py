@@ -170,11 +170,21 @@ STRATEGY_LIST: tuple[StrategyMeta, ...] = (
     StrategyMeta(name="“变形者集群”", category="general", skill_name="变形同构", initial_hp=22),
     StrategyMeta(name="变形者集群", category="general", skill_name="变形同构", initial_hp=22),
     StrategyMeta(name="大帝", category="general", skill_name="加急调派", initial_hp=26),
-    StrategyMeta(name="焰尾", category="general", is_active=True, skill_name="骑士团长", initial_hp=25, active_cost=6, reset_cost=6),
+    StrategyMeta(
+        name="焰尾",
+        category="pact",
+        required_pacts=("卡西米尔",),
+        synergy_sub_pacts=("突袭", "不屈", "精准", "迅捷"),
+        is_active=True,
+        skill_name="骑士团长",
+        initial_hp=25,
+        active_cost=6,
+        reset_cost=6,
+    ),
     StrategyMeta(name="昆图斯", category="general", initial_hp=24),
     StrategyMeta(name="小贾斯汀", category="general", initial_hp=24),
     StrategyMeta(name="大嘴莫布", category="general", is_active=True, skill_name="全场聚焦", initial_hp=26, active_cost=1, reset_cost=1),
-    StrategyMeta(name="Pith", category="general", initial_hp=24),
+    StrategyMeta(name="Pith", category="general", skill_name="优等生", initial_hp=24),
 )
 
 STRATEGY_BY_NAME: dict[str, StrategyMeta] = {s.name: s for s in STRATEGY_LIST}
