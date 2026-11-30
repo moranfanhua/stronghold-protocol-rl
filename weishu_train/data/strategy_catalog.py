@@ -98,6 +98,7 @@ STRATEGY_LIST: tuple[StrategyMeta, ...] = (
         required_pacts=("萨尔贡",),
         synergy_sub_pacts=("迅捷", "精准", "独行"),
         is_active=False,
+        skill_name="沙洲梦魇",
         initial_hp=24,
     ),
     StrategyMeta(
@@ -125,8 +126,9 @@ STRATEGY_LIST: tuple[StrategyMeta, ...] = (
         category="pact",
         required_pacts=("伊比利亚",),
         synergy_sub_pacts=("精准", "迅捷", "聚合"),
-        is_active=False,
-        initial_hp=24,
+        is_active=True,
+        skill_name="出航时刻",
+        initial_hp=23,
     ),
     StrategyMeta(
         name="德米特里",
@@ -161,7 +163,7 @@ STRATEGY_LIST: tuple[StrategyMeta, ...] = (
         initial_hp=24,
     ),
     # ---- 泛用型策略 (not bound to a single core pact, still conditioned on unbanned pool / boss / elites) ----
-    StrategyMeta(name="阿米娅", category="general", initial_hp=28),
+    StrategyMeta(name="阿米娅", category="general", skill_name="众志合一", initial_hp=25),
     StrategyMeta(name="老鲤", category="general", skill_name="得闲饮茶", initial_hp=24),
     StrategyMeta(name="森蚺", category="general", skill_name="暴躁铁皮", initial_hp=29),
     StrategyMeta(name="布丁", category="general", is_active=True, skill_name="电气化！", initial_hp=23, active_cost=1, reset_cost=1),
@@ -182,9 +184,11 @@ STRATEGY_LIST: tuple[StrategyMeta, ...] = (
         reset_cost=6,
     ),
     StrategyMeta(name="昆图斯", category="general", initial_hp=24),
-    StrategyMeta(name="小贾斯汀", category="general", initial_hp=24),
+    StrategyMeta(name="小贾斯汀", category="general", is_active=True, skill_name="私募基金", initial_hp=23),
     StrategyMeta(name="大嘴莫布", category="general", is_active=True, skill_name="全场聚焦", initial_hp=26, active_cost=1, reset_cost=1),
     StrategyMeta(name="Pith", category="general", skill_name="优等生", initial_hp=24),
+    StrategyMeta(name="雅拉", category="general", is_active=True, skill_name="人才锁定", initial_hp=24),
+    StrategyMeta(name="追随者们", category="general", is_active=False, skill_name="更换指令", initial_hp=21),
 )
 
 STRATEGY_BY_NAME: dict[str, StrategyMeta] = {s.name: s for s in STRATEGY_LIST}
