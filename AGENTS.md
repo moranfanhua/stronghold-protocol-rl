@@ -26,24 +26,42 @@ Guidelines for AI coding and annotation agents working in **stronghold-protocol-
 
 ---
 
-## 3. Video Annotation & Multi-Agent Workflow Rules
+## 3. Video-to-JSON Pipeline & Strict Format Constraints
 
-When annotating extracted video folders (`work/batch/p0XX_...`) into `data/manual/p0XX_<slug>.json`:
+When generating manual episode JSONs (`data/manual/p0XX_<slug>.json`) from videos:
 
-1. **Reference schema**: Follow `templates/manual_episode.example.json` and `data/manual/p2_zima_ursus.json`.
-2. **Capture all three opening phases**:
-   - `opening_info.jpg` (`1/3 确认本局信息`): `boss`, `elite_enemies`, and `opening_bans.banned_pacts` (exact slot & `[x, y, w, h]` from `manifest.json` `ban_slots_detected`).
-   - `strategy_select.jpg` (`2/3 选择策略`): `strategy`, `strategy_info` (`skill_name`, `is_active`, `initial_cost`, `reset_cost`, `discount_on_buy_pact`, `pos=[1192, 190, 79, 88]`), and `strategy_selection` (`pick_order`, `teammate_strategies`, `candidates` with `disabled_by_ban` & `taken_by_teammate`).
-   - `squad_select.jpg` (`3/3 确定自选编队`): `squad` (picked V/VI ops) and `opening_bans.banned_opers` (any `本局禁用` ops with tier, slot, pos).
-3. **Never write SQLite concurrently from subagents**:
-   - Subagents MUST validate strictly with `--dry-run`:
+### 3.1 Generation Pipeline (Never Skip Steps)
+1. **Extract keyframes** via `auto_extract_video.py` / `batch_extract_videos.py` into `work/batch/p0XX_.../`:
+   - Outputs `manifest.json`, `opening_info.jpg` (`1/3`), `strategy_select.jpg` (`2/3` 4-tile sheet), `squad_select.jpg` (`3/3` 2-tile sheet), `ending_settlement.jpg` (last-45s 6-tile sheet), `grids/r*_grid_*.jpg` (settled shop states), `grids/r*_drags_grid_*.jpg` (drag/equip highlights), and `prebattle/r*_board_*.jpg`.
+2. **Annotate visually** following `templates/manual_episode.example.json` and `data/manual/p2_zima_ursus.json`.
+3. **Validate strictly before finishing**:
+   - Subagents MUST run `--dry-run` only (NEVER write `data/index.sqlite` concurrently on Windows):
      ```powershell
      python -m weishu_train.scripts.import_manual data\manual\<file>.json --strict-names --dry-run
      ```
-   - Only the coordinator rebuilds `data/index.sqlite` and `data/episodes/` in a single sequential pass after all subagents finish.
-4. **Common 720p Chinese name misreads** (always verify via `--strict-names` / `BattleDataCatalog`):
-   - `冰酿` (not `冰河`), `旅骨` (not `旅者`), `锡人` (not `铁人`), `吉星`, `维式重锤` (not `锤式重锤`), `予愿安洁莉娜`.
-5. **Enrich `strategy_catalog.py`**: Whenever a newly annotated video reveals exact `initial_hp`, `is_active`, `skill_name`, `active_cost`, or `required_pacts` for a strategy, update `weishu_train/data/strategy_catalog.py`.
+   - Only the coordinator rebuilds `data/index.sqlite` and `data/episodes/` sequentially after all annotations pass.
+
+### 3.2 Mandatory JSON v2 Schema & Constraints
+- **Top-level fields**: `source` (`"bilibili_BV..._P0XX"`), `worker_id`, `policy_name`, `theme` (`"Regulation"`), `mode` (`"coop_abyss"` / `"solo"`), `strategy`, `strategy_info`, `boss`, `elite_enemies`, `cleared` (bool), `max_hp` (int), `squad` (dict `{oper_name: tier}`, `{}` if none).
+- **`opening_bans`** (must preserve 1280×720 `slot` and `pos` `[x, y, w, h]`):
+  - `banned_pacts`: read `manifest.json` `ban_slots_detected` and cross-check against `opening_info.jpg` text. Core slots 0–9 are at `[47 + i*82, 204, 72, 72]`; sub slots 0–9 at `y=419`, slots 10–15 at `y=559`.
+  - `banned_opers`: record any V/VI operator marked `本局禁用` in `squad_select.jpg` with `tier`, `slot`, `pos`.
+- **`strategy_selection`** (`2/3 选择策略` — ban-aware):
+  - Record `pick_order`, `teammate_strategies`, and `candidates` (8 pact strategies + key general strategies), setting `disabled_by_ban` (`StrategyDisabledMarker` red icon) and `taken_by_teammate` (`已被选择`). Never leave pact-ban coupling unmodeled.
+- **`strategy_info`** (active vs passive):
+  - Passive strategies: `{"skill_name": "...", "is_active": false}`.
+  - Active strategies: include `is_active: true`, `skill_name`, `initial_cost`, `reset_cost`, `discount_on_buy_pact` (if any), `pos: [1192, 190, 79, 88]`, and per-round `strategy_skill: {"ready": bool, "cost": int}` + every `{"action": "strategy_skill", "cost": c, "gained_oper": "...", "after_cost": ..., "after_ready": ...}` step.
+- **`rounds[]` shop & step grammar**:
+  - `shop` cards: operators use shorthand `["干员名", cost, tier, ["盟约", ...]]`; equipments MUST be objects `{"name": "装备名", "cost": c, "tier": t, "is_oper": false}` (otherwise `--strict-names` treats them as operators and fails).
+  - Regulation shop refresh cost is **`1` gold** (`{"action": "refresh", "refresh_cost": 1, "new_shop": [...]}`).
+  - Promotion/reward popups use `{"action": "reward_pick", "slot": i, "reward_shop": [...]}` (costs `0`).
+  - Equipment assignments use `{"action": "buy:i", "equip_to": "干员名"}` and are also mirrored in `final_board[].equips`.
+  - Include 4–6 representative `final_board` (`[{"oper", "tile": [r, c], "tier", "elite", "dir", "equips"}]`) + `bench` (`["干员名", ...]`) snapshots per episode, always covering early, mid, and final boss rounds.
+  - Round-start `gold` and `hp` must match the in-game HUD; `hp_delta` and `round_won` must match round-to-round HP changes (in co-op phase 2 pooled HP rounds, set `hp` directly to the HUD value).
+- **Strict name validation & common 720p traps**:
+  - Every operator name in `shop`, `new_shop`, `reward_shop`, `gained_oper`, `final_board` must exist in MAA `resource/battle_data.json`. When uncertain on 720p frames, query `BattleDataCatalog.from_maa_root(r'D:\Documents\MaaAssistantArknights')`.
+  - Known 720p misreads to watch for: `冰酿` (not `冰河`), `旅骨` (not `旅者`), `锡人` (not `铁人`), `吉星`, `维式重锤` (not `锤式重锤`), `予愿安洁莉娜`.
+- **Catalog enrichment**: Whenever a newly annotated video reveals exact `initial_hp`, `is_active`, `skill_name`, `active_cost`, or `required_pacts` for a strategy, update `weishu_train/data/strategy_catalog.py`.
 
 ---
 

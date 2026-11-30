@@ -90,6 +90,45 @@ pip install imageio-ffmpeg pillow
 python -m weishu_train.scripts.batch_extract_videos --video-dir "<你的录像目录>" --workers 4 --skip-prefixes 001,002
 ```
 
+---
+
+## 对局 JSON 生成方式与格式约束
+
+本项目**不依赖易碎的传统 OCR/CV 脚本直接识别整局视频**，而是采用 **「两阶段自动抽帧 → VLM/人工视觉标注 → `--strict-names` 强校验编译」** 流程生成 `data/manual/*.json`：
+
+### 1. 生成流程（3 步）
+
+1. **自动抽帧（`auto_extract_video.py` / `batch_extract_videos.py`）**
+   - **Pass 1（0.2 fps 粗扫）**：自动定位并输出 `opening_info.jpg`（`1/3 确认本局信息` + 灰标 Ban 槽位坐标）、`strategy_select.jpg`（`2/3 选择策略` 4 宫格）、`squad_select.jpg`（`3/3 确定自选编队` 2 宫格）、`ending_settlement.jpg`（末尾 6 宫格结算）以及每个「休息一下」整备窗口起止时间（自动跳过战斗）。
+   - **Pass 2（2.0 fps 整备精扫）**：按回合输出 `grids/r01..rXX_grid_*.jpg`（商店稳态拼图）、`grids/rXX_drags_grid_*.jpg`（装备/布阵拖拽高亮）和 `prebattle/rXX_board_*.jpg`（无遮挡战前阵型），并汇总至 `manifest.json`。
+2. **视觉标注为紧凑 JSON（参考 [`templates/manual_episode.example.json`](templates/manual_episode.example.json) 与 [`data/manual/p2_zima_ursus.json`](data/manual/p2_zima_ursus.json)）**
+   - 依据 `manifest.json` + 关键帧拼图逐回合记录开局 Ban 位、选策略、商店每次刷新与买卖、主动策略技释放、装备目标及 2D 战前阵型。
+3. **严格校验与编译入库（`import_manual.py`）**
+   ```powershell
+   # 单局校验（不写库，适合多子任务并行校验）
+   python -m weishu_train.scripts.import_manual data\manual\<file>.json --strict-names --dry-run
+
+   # 全量重建本地 JSONL + SQLite 数据集
+   python -m weishu_train.scripts.import_manual data\manual --strict-names
+   ```
+
+### 2. JSON v2 核心结构与格式约束
+
+| 区块 | 必填 / 关键字段 | 约束说明 |
+| :--- | :--- | :--- |
+| **顶层元信息** | `source`, `worker_id`, `policy_name`, `theme`, `mode`, `strategy`, `boss`, `elite_enemies`, `cleared`, `max_hp`, `squad` | `theme` 固定 `"Regulation"`；`squad` 为 `3/3` 自选 V/VI 干员字典（如 `{"丰川祥子": 6}`，未选则为 `{}`）。 |
+| **主动策略配置** `strategy_info` | `skill_name`, `is_active`, `initial_cost`, `reset_cost`, `discount_on_buy_pact`, `pos` | 被动策略设 `is_active: false`；主动策略填 `pos: [1192, 190, 79, 88]` 及费用/减费规则（如怒潮凛冬买 `乌萨斯` `-1` 费、释放重置 `5`）。 |
+| **开局禁选** `opening_bans` | `banned_opers`, `banned_pacts`, `regulation_bans` | 每项需保留 `slot` 与 1280×720 坐标 `pos`：<br>- `1/3` 核心盟约 slot 0–9：`[47 + i*82, 204, 72, 72]`<br>- `1/3` 附加盟约 slot 0–9 上排 `y=419`、slot 10–15 下排 `y=559`<br>- `3/3` 禁用干员（`本局禁用`）填 `tier`（5/6）、`slot`、`pos`。 |
+| **选策略决策** `strategy_selection` | `pick_order`, `teammate_strategies`, `candidates` | 显式记录 `2/3` 候选池中每个策略的 `disabled_by_ban`（对应红标 `StrategyDisabledMarker`）与 `taken_by_teammate`（`已被选择`）；若省略则由 `strategy_catalog.py` 根据 `banned_pacts` 自动推导。 |
+| **回合整备** `rounds[]` | `round`, `gold`, `hp`, `maxed`, `upgrade_cost`, `equip_count`, `active_pacts`, `strategy_skill`, `shop`, `steps`, `round_won`, `hp_delta` | - **商店卡片 `shop`**：干员简写 `["干员名", cost, tier, ["盟约1", ...]]`；装备必须用对象 `{"name": "装备名", "cost": c, "tier": t, "is_oper": false}`。<br>- **动作序列 `steps`**：支持 `"buy:i"`（可带 `deploy` 或 `equip_to`）、`{"action": "upgrade", "after_upgrade_cost": N}`、`{"action": "refresh", "refresh_cost": 1, "new_shop": [...]}`（规程刷新为 **1 金**）、`{"action": "reward_pick", "slot": i, "reward_shop": [...]}`、`{"action": "strategy_skill", "cost": c, "gained_oper": "...", "after_cost": 5, "after_ready": false}`、`{"action": "sell", "oper": "...", "gold_gain": 1}`、`"freeze"`、`"done"`。 |
+| **2D 阵型快照** `final_board` / `bench` | `oper`, `tile` (`[row, col]`), `tier`, `elite`, `dir`, `equips` | 建议每局至少在早/中/后及 Boss 回合记录 4–6 组 `final_board` + `bench`，完整保留干员站位、朝向与装备归属。 |
+
+### 3. 强校验规则
+- **干员名零容错**：`--strict-names` 会校验 `shop`、`new_shop`、`reward_shop`、`gained_oper`、`final_board` 中的全部干员名，必须与 MAA `resource/battle_data.json` 完全一致（如 `冰酿`、`旅骨`、`锡人`、`吉星`、`予愿安洁莉娜`）。
+- **经济与状态自洽**：`import_manual.py` 会自动追踪金币、三合一合星晋升、主动技减费以及 `buy / sell / upgrade / refresh` 后的 `strategy_ready` 状态；每回合起始 `gold` / `hp` 必须与画面 HUD 对齐。
+
+---
+
 ### 4. 启动本地策略服务 & 训练模型
 
 ```powershell
