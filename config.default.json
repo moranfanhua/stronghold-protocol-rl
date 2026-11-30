@@ -1,0 +1,27 @@
+{
+  "maa_root": "D:/Documents/MaaAssistantArknights",
+  "data_dir": "D:/Documents/weishu-train/data",
+  "checkpoint_dir": "D:/Documents/weishu-train/checkpoints",
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8765,
+    "mode": "rpc",
+    "policy_backend": "rule",
+    "prep_checkpoint": "",
+    "deploy_checkpoint": "",
+    "temperature": 0.3,
+    "epsilon": 0.05,
+    "record_only": false
+  },
+  "reward": {
+    "gamma": 0.98,
+    "terminal_clear": 1.0,
+    "terminal_fail": -1.0,
+    "round_survive": 0.08,
+    "round_win_bonus": 0.05,
+    "hp_loss_coef": -0.04,
+    "promotion_bonus": 0.06,
+    "medic_bonus": 0.04,
+    "max_rounds": 12
+  }
+}

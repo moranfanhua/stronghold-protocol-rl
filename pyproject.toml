@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "weishu-train"
+version = "0.1.0"
+description = "Real-game reinforcement learning & offline RL training framework for Arknights Stronghold Protocol via MAA"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+torch = [
+    "numpy>=1.26",
+    "torch>=2.4",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+weishu-server = "weishu_train.scripts.run_server:main"
+weishu-mock = "weishu_train.scripts.mock_maa_worker:main"
+weishu-stats = "weishu_train.scripts.inspect_dataset:main"
+weishu-train-bc = "weishu_train.train.train_bc:main"
+weishu-train-iql = "weishu_train.train.train_iql:main"
+weishu-train-deploy = "weishu_train.train.train_deploy:main"
+
+[tool.setuptools.packages.find]
+include = ["weishu_train*"]

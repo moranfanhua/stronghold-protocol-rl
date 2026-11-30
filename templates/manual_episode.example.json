@@ -1,0 +1,132 @@
+{
+  "source": "bilibili_BV_example",
+  "worker_id": "manual",
+  "policy_name": "human_streamer",
+  "theme": "Regulation",
+  "mode": "coop_abyss",
+  "strategy": "怒潮凛冬",
+  "strategy_info": {
+    "skill_name": "无惧风雪",
+    "is_active": true,
+    "initial_cost": 5,
+    "reset_cost": 5,
+    "discount_on_buy_pact": "乌萨斯",
+    "pos": [1192, 190, 79, 88]
+  },
+  "boss": "假想敌：鳍",
+  "elite_enemies": ["特训敌人·元素", "特训敌人·频次", "特训敌人·隐匿"],
+  "cleared": true,
+  "max_hp": 26,
+  "squad": {
+    "维什戴尔": 6,
+    "陈": 6
+  },
+  "opening_bans": {
+    "banned_opers": [
+      {
+        "name": "逻各斯",
+        "kind": "oper",
+        "tier": 6,
+        "slot": 1,
+        "pos": [540, 507]
+      }
+    ],
+    "banned_pacts": [
+      {
+        "name": "谢拉格",
+        "kind": "pact",
+        "slot": 6,
+        "pos": [539, 204, 72, 72]
+      }
+    ],
+    "regulation_bans": [
+      {
+        "name": "医疗禁令示例",
+        "kind": "role",
+        "target": "MEDIC",
+        "slot": 1,
+        "pos": [420, 320, 180, 48]
+      }
+    ]
+  },
+  "strategy_selection": {
+    "pick_order": 1,
+    "teammate_strategies": [],
+    "candidates": [
+      { "name": "怒潮凛冬", "category": "pact", "required_pacts": ["乌萨斯"], "disabled_by_ban": false, "taken_by_teammate": false },
+      { "name": "灵知",     "category": "pact", "required_pacts": ["谢拉格"], "disabled_by_ban": true,  "taken_by_teammate": false },
+      { "name": "老鲤",     "category": "general", "required_pacts": [],      "disabled_by_ban": false, "taken_by_teammate": false }
+    ]
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "gold": 6,
+      "hp": 26,
+      "maxed": false,
+      "upgrade_cost": 4,
+      "equip_count": 0,
+      "strategy_skill": {
+        "ready": true,
+        "cost": 3,
+        "charge": 0,
+        "charge_max": 0
+      },
+      "active_pacts": {
+        "精准": 1,
+        "乌萨斯": 2
+      },
+      "shop": [
+        { "name": "煌", "cost": 3, "tier": 3, "pacts": ["近卫"] },
+        { "name": "凯尔希", "cost": 5, "tier": 5, "pacts": ["医疗"] },
+        { "name": "阿米娅", "cost": 2, "tier": 2, "pacts": ["精准"] }
+      ],
+      "steps": [
+        "upgrade",
+        { "action": "buy:2", "deploy": "safe0" },
+        "done"
+      ],
+      "final_board": [
+        { "oper": "阿米娅", "tile": [2, 3], "dir": "right", "tier": 2, "elite": false, "equips": [] }
+      ],
+      "bench": [],
+      "round_won": true,
+      "hp_delta": 0
+    },
+    {
+      "round": 5,
+      "gold": 10,
+      "hp": 26,
+      "maxed": false,
+      "upgrade_cost": 6,
+      "equip_count": 1,
+      "strategy_skill": {
+        "ready": true,
+        "cost": 3,
+        "charge": 0,
+        "charge_max": 0
+      },
+      "active_pacts": {
+        "乌萨斯": 5
+      },
+      "shop": [
+        { "name": "卫戍推荐信", "cost": 2, "tier": 2, "is_oper": false },
+        ["折桠", 2, 2, ["乌萨斯", "不屈"]],
+        ["陈", 5, 5, ["精准"]]
+      ],
+      "steps": [
+        { "action": "upgrade", "after_upgrade_cost": 11 },
+        { "action": "buy:1", "deploy": "path0" },
+        { "action": "strategy_skill", "cost": 2, "after_cost": 5, "after_ready": false, "gained_oper": "凛冬" },
+        "done"
+      ],
+      "final_board": [
+        { "oper": "折桠", "tile": [3, 4], "dir": "right", "tier": 2, "elite": false, "equips": [] },
+        { "oper": "凛冬", "tile": [3, 5], "dir": "right", "tier": 2, "elite": false, "equips": [] }
+      ],
+      "bench": [],
+      "round_won": true,
+      "hp_delta": 0
+    }
+  ]
+}

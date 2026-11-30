@@ -1,0 +1,8 @@
+# Core runtime (server, dataset, rule baseline, linear scorer) uses Python stdlib only.
+# Install PyTorch + NumPy below for neural BC / IQL / Deploy Scorer GPU training:
+#
+# For RTX 50-series (Blackwell, e.g. RTX 5070) use CUDA 12.8+ wheels (Python 3.10-3.13 recommended):
+#   pip install --pre torch --index-url https://download.pytorch.org/whl/cu128
+#   pip install numpy pytest
+numpy>=1.26
+pytest>=8.0
