@@ -183,7 +183,7 @@ STRATEGY_LIST: tuple[StrategyMeta, ...] = (
         active_cost=6,
         reset_cost=6,
     ),
-    StrategyMeta(name="昆图斯", category="general", initial_hp=24),
+    StrategyMeta(name="昆图斯", category="general", is_active=True, skill_name="不稳定要素", initial_hp=24),
     StrategyMeta(name="小贾斯汀", category="general", is_active=True, skill_name="私募基金", initial_hp=23),
     StrategyMeta(name="大嘴莫布", category="general", is_active=True, skill_name="全场聚焦", initial_hp=26, active_cost=1, reset_cost=1),
     StrategyMeta(name="Pith", category="general", skill_name="优等生", initial_hp=24),
